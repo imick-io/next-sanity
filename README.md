@@ -154,6 +154,43 @@ pnpm typegen
 This will generate `schema.json` file in the `/studio` folder and `sanity.types.ts` file in the `/frontend` folder.
 You need to run this command every time you make changes to the schema and queries. Or when you create a new document type. Otherwise, you will get type errors for frontend.
 
+## Workspace Commands
+
+### Installing Packages
+
+**Frontend:**
+
+```bash
+pnpm i -w <package-name> --filter frontend
+```
+
+**Studio:**
+
+```bash
+pnpm i -w <package-name> --filter studio
+```
+
+**Root:**
+
+```bash
+pnpm i -w <package-name>
+```
+
+### Updating Dependencies
+
+**Update all packages in all workspaces:**
+
+```bash
+pnpm up --latest --recursive
+```
+
+**Update specific workspace:**
+
+```bash
+pnpm up --latest --filter frontend
+pnpm up --latest --filter studio
+```
+
 ## Environment variables
 
 All environment variables and their descriptions:

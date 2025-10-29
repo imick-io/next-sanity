@@ -36,12 +36,38 @@ export const structure = (S: any, context: any) =>
             .documentId("contact")
         ),
       S.listItem()
-        .title("Posts")
-        .schemaType("post")
+        .title("Blog")
+        .icon(Files)
         .child(
-          S.documentTypeList("post")
-            .title("Post")
-            .defaultOrdering([{ field: "_createdAt", direction: "desc" }])
+          S.list()
+            .title("Blog")
+            .items([
+              S.listItem()
+                .title("Blog Landing")
+                .icon(Files)
+                .child(
+                  (
+                    defaultDocumentNode(S, {
+                      ...context,
+                      schemaType: "post-index",
+                    }) || S.document()
+                  )
+                    .id("post-index")
+                    .schemaType("post-index")
+                    .documentId("post-index")
+                ),
+              S.divider(),
+              S.listItem()
+                .title("Blog Posts")
+                .schemaType("post")
+                .child(
+                  S.documentTypeList("post")
+                    .title("Blog Posts")
+                    .defaultOrdering([
+                      { field: "_createdAt", direction: "desc" },
+                    ])
+                ),
+            ])
         ),
       S.listItem()
         .title("Changelogs")

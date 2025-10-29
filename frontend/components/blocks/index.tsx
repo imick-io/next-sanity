@@ -97,15 +97,10 @@ const componentMap: {
   "feature-157": Feature157,
   "feature-202": Feature202,
   "blog-4": Blog4,
-  "all-posts-4": AllPosts4,
   "blog-7": Blog7,
-  "all-posts-7": AllPosts7,
   "blog-13": Blog13,
-  "all-posts-13": AllPosts13,
   "blog-14": Blog14,
-  "all-posts-14": AllPosts14,
   "blog-16": Blog16,
-  "all-posts-16": AllPosts16,
   "changelog-1": Changelog1,
   "changelog-2": Changelog2,
   "changelog-3": Changelog3,
@@ -139,15 +134,7 @@ const componentMap: {
   "timeline-6": Timeline6,
 };
 
-export default function Blocks({
-  blocks,
-  searchParams,
-}: {
-  blocks: Block[];
-  searchParams?: Promise<{
-    page?: string;
-  }>;
-}) {
+export default function Blocks({ blocks }: { blocks: Block[] }) {
   return (
     <>
       {blocks?.map((block) => {
@@ -159,13 +146,7 @@ export default function Blocks({
           );
           return <div data-type={block._type} key={block._key} />;
         }
-        return (
-          <Component
-            {...(block as any)}
-            key={block._key}
-            searchParams={searchParams}
-          />
-        );
+        return <Component {...(block as any)} key={block._key} />;
       })}
     </>
   );

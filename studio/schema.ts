@@ -2,6 +2,7 @@ import { type SchemaTypeDefinition } from "sanity";
 // documents
 import page from "./schemas/documents/page";
 import post from "./schemas/documents/post";
+import postIndex from "./schemas/documents/post-index";
 import author from "./schemas/documents/author";
 import category from "./schemas/documents/category";
 import faq from "./schemas/documents/faq";
@@ -66,21 +67,12 @@ import feature157Card from "./schemas/blocks/feature/feature157/feature157-card"
 // Feature 202
 import feature202 from "./schemas/blocks/feature/feature202";
 import feature202Card from "./schemas/blocks/feature/feature202/feature202-card";
-// Blog 4
+// Featured Blog Posts
 import blog4 from "./schemas/blocks/blog/blog4";
-import allPosts4 from "./schemas/blocks/blog/blog4/all-posts";
-// Blog 7
 import blog7 from "./schemas/blocks/blog/blog7";
-import allPosts7 from "./schemas/blocks/blog/blog7/all-posts";
-// Blog 13
 import blog13 from "./schemas/blocks/blog/blog13";
-import allPosts13 from "./schemas/blocks/blog/blog13/all-posts";
-// Blog 14
 import blog14 from "./schemas/blocks/blog/blog14";
-import allPosts14 from "./schemas/blocks/blog/blog14/all-posts";
-// Blog 16
 import blog16 from "./schemas/blocks/blog/blog16";
-import allPosts16 from "./schemas/blocks/blog/blog16/all-posts";
 // Changelog
 import changelog1 from "./schemas/blocks/changelog/changelog1";
 import changelog2 from "./schemas/blocks/changelog/changelog2";
@@ -124,6 +116,7 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     // documents
     page,
     post,
+    postIndex,
     author,
     category,
     faq,
@@ -187,21 +180,12 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     // Feature 202
     feature202,
     feature202Card,
-    // Blog 4
+    // Featured Blog Posts
     blog4,
-    allPosts4,
-    // Blog 7
     blog7,
-    allPosts7,
-    // Blog 13
     blog13,
-    allPosts13,
-    // Blog 14
     blog14,
-    allPosts14,
-    // Blog 16
     blog16,
-    allPosts16,
     // Changelog
     changelog1,
     changelog2,

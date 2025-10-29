@@ -10,6 +10,7 @@ import {
   POSTS_QUERY,
   POSTS_SLUGS_QUERY,
   POSTS_COUNT_QUERY,
+  POST_INDEX_QUERY,
 } from "@/sanity/queries/post";
 import { CHANGELOGS_QUERY } from "@/sanity/queries/changelog";
 import { TEAM_QUERY } from "@/sanity/queries/team";
@@ -19,6 +20,7 @@ import {
   POST_QUERYResult,
   POSTS_QUERYResult,
   POSTS_SLUGS_QUERYResult,
+  POST_INDEX_QUERYResult,
   FOOTER_QUERYResult,
   BANNER_QUERYResult,
   SETTINGS_QUERYResult,
@@ -137,6 +139,14 @@ export const fetchSanityPostsStaticParams =
     return data;
   };
 
+export const fetchSanityPostIndex =
+  async (): Promise<POST_INDEX_QUERYResult> => {
+    const { data } = await sanityFetch({
+      query: POST_INDEX_QUERY,
+    });
+    return data;
+  };
+
 export const fetchSanitySettings = async (): Promise<SETTINGS_QUERYResult> => {
   const { data } = await sanityFetch({
     query: SETTINGS_QUERY,
@@ -157,7 +167,7 @@ export const getOgImageUrl = ({
   type,
   slug,
 }: {
-  type: "post" | "page";
+  type: "post" | "page" | "post-index";
   slug: string;
 }): string => {
   // Clean the slug by removing any path segments before the last slash (e.g. "blog/my-post" becomes "my-post")

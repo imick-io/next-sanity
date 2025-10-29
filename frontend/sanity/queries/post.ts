@@ -2,6 +2,7 @@ import { groq } from "next-sanity";
 import { imageQuery } from "./shared/image";
 import { bodyQuery } from "./shared/body";
 import { metaQuery } from "./shared/meta";
+import { sectionHeaderQuery } from "./section-header";
 
 export const POST_QUERY = groq`*[_type == "post" && slug.current == $slug][0]{
     title,
@@ -49,3 +50,12 @@ export const POSTS_QUERY = groq`*[_type == "post" && defined(slug)] | order(_cre
 export const POSTS_SLUGS_QUERY = groq`*[_type == "post" && defined(slug)]{slug}`;
 
 export const POSTS_COUNT_QUERY = groq`count(*[_type == "post"])`;
+
+export const POST_INDEX_QUERY = groq`*[_type == "post-index"][0]{
+  title,
+  sectionHeader{
+    ${sectionHeaderQuery}
+  },
+  layoutVariant,
+  ${metaQuery},
+}`;

@@ -3,6 +3,7 @@ import {
   PAGE_QUERYResult,
   POST_QUERYResult,
   CONTACT_QUERYResult,
+  POST_INDEX_QUERYResult,
 } from "@/sanity.types";
 import { getOgImageUrl } from "@/sanity/lib/fetch";
 const isProduction = process.env.NEXT_PUBLIC_SITE_ENV === "production";
@@ -12,9 +13,13 @@ export function generatePageMetadata({
   slug,
   type,
 }: {
-  page: PAGE_QUERYResult | POST_QUERYResult | CONTACT_QUERYResult;
+  page:
+    | PAGE_QUERYResult
+    | POST_QUERYResult
+    | CONTACT_QUERYResult
+    | POST_INDEX_QUERYResult;
   slug: string;
-  type: "post" | "page";
+  type: "post" | "page" | "post-index";
 }) {
   return {
     title: page?.meta?.title,
@@ -35,8 +40,8 @@ export function generatePageMetadata({
     robots: !isProduction
       ? "noindex, nofollow"
       : page?.meta?.noindex
-        ? "noindex"
-        : "index, follow",
+      ? "noindex"
+      : "index, follow",
     alternates: {
       canonical: `/${slug === "index" ? "" : slug}`,
     },

@@ -118,7 +118,7 @@ export default async function AllPosts4({
       <Pagination
         currentPage={currentPage}
         totalPages={totalPages}
-        createPageUrl={createPageUrl}
+        basePath="/blog/page"
         className="mt-8"
       />
     </SectionContainer>

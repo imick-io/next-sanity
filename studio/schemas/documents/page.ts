@@ -45,11 +45,6 @@ export default defineType({
         { type: "blog-13" },
         { type: "blog-14" },
         { type: "blog-16" },
-        { type: "all-posts-4" },
-        { type: "all-posts-7" },
-        { type: "all-posts-13" },
-        { type: "all-posts-14" },
-        { type: "all-posts-16" },
         { type: "changelog-1" },
         { type: "changelog-2" },
         { type: "changelog-3" },
@@ -112,18 +107,7 @@ export default defineType({
           groups: [
             {
               name: "blog",
-              of: [
-                "blog-4",
-                "all-posts-4",
-                "blog-7",
-                "all-posts-7",
-                "blog-13",
-                "all-posts-13",
-                "blog-14",
-                "all-posts-14",
-                "blog-16",
-                "all-posts-16",
-              ],
+              of: ["blog-4", "blog-7", "blog-13", "blog-14", "blog-16"],
             },
             {
               name: "changelog",

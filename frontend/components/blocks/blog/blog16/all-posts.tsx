@@ -8,18 +8,11 @@ import PostDate from "@/components/post-date";
 import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { POSTS_QUERYResult } from "@/sanity.types";
-import Pagination from "@/components/pagination";
 
 export default async function AllPosts16({
   posts,
-  currentPage,
-  totalPages,
-  createPageUrl,
 }: {
   posts: POSTS_QUERYResult;
-  currentPage: number;
-  totalPages: number;
-  createPageUrl: (pageNum: number) => string;
 }) {
   return (
     <SectionContainer
@@ -97,12 +90,6 @@ export default async function AllPosts16({
           ))}
         </div>
       )}
-      <Pagination
-        currentPage={currentPage}
-        totalPages={totalPages}
-        createPageUrl={createPageUrl}
-        className="mt-8"
-      />
     </SectionContainer>
   );
 }

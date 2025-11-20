@@ -6,18 +6,11 @@ import { urlFor } from "@/sanity/lib/image";
 import PostDate from "@/components/post-date";
 import Link from "next/link";
 import { POSTS_QUERYResult } from "@/sanity.types";
-import Pagination from "@/components/pagination";
 
 export default async function AllPosts14({
   posts,
-  currentPage,
-  totalPages,
-  createPageUrl,
 }: {
   posts: POSTS_QUERYResult;
-  currentPage: number;
-  totalPages: number;
-  createPageUrl: (pageNum: number) => string;
 }) {
   return (
     <SectionContainer
@@ -82,12 +75,6 @@ export default async function AllPosts14({
           ))}
         </div>
       )}
-      <Pagination
-        currentPage={currentPage}
-        totalPages={totalPages}
-        createPageUrl={createPageUrl}
-        className="mt-8"
-      />
     </SectionContainer>
   );
 }

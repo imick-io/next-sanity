@@ -26,15 +26,10 @@ import { feature117Query } from "./feature/feature117";
 import { feature157Query } from "./feature/feature157";
 import { feature202Query } from "./feature/feature202";
 import { blog4Query } from "./blog/blog4";
-import { allPosts4Query } from "./blog/blog4/all-posts";
 import { blog7Query } from "./blog/blog7";
-import { allPosts7Query } from "./blog/blog7/all-posts";
 import { blog13Query } from "./blog/blog13";
-import { allPosts13Query } from "./blog/blog13/all-posts";
 import { blog14Query } from "./blog/blog14";
-import { allPosts14Query } from "./blog/blog14/all-posts";
 import { blog16Query } from "./blog/blog16";
-import { allPosts16Query } from "./blog/blog16/all-posts";
 import { changelog1Query } from "./blog/changelog/changelog1";
 import { changelog2Query } from "./blog/changelog/changelog2";
 import { changelog3Query } from "./blog/changelog/changelog3";
@@ -96,15 +91,10 @@ export const PAGE_QUERY = groq`
       ${feature157Query},
       ${feature202Query},
       ${blog4Query},
-      ${allPosts4Query},
       ${blog7Query},
-      ${allPosts7Query},
       ${blog13Query},
-      ${allPosts13Query},
       ${blog14Query},
-      ${allPosts14Query},
       ${blog16Query},
-      ${allPosts16Query},
       ${changelog1Query},
       ${changelog2Query},
       ${changelog3Query},

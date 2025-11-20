@@ -1,12 +1,13 @@
 import { defineType, defineField } from "sanity";
 import { FileText } from "lucide-react";
-import { COLS_VARIANTS } from "../../shared/col-variants";
+import { COLS_VARIANTS } from "../shared/col-variants";
 
 export default defineType({
-  name: "blog-7",
+  name: "blog-14",
   type: "object",
-  title: "Blog 7 Featured",
-  description: "Blog 7: Blog posts with grid layout split into 2/3 columns.",
+  title: "Blog 14 Featured",
+  description:
+    "Blog 14: Blog posts with a first post as featured post and the rest split into 2/3 columns.",
   icon: FileText,
   fields: [
     defineField({
@@ -22,6 +23,13 @@ export default defineType({
         layout: "radio",
       },
       initialValue: "grid-cols-2",
+    }),
+    defineField({
+      name: "title",
+      type: "string",
+      title: "Title",
+      description: "The title of the popular posts section",
+      initialValue: "Popular Posts",
     }),
     defineField({
       name: "posts",
@@ -41,7 +49,7 @@ export default defineType({
     },
     prepare({ title }) {
       return {
-        title: "Blog 7 Featured",
+        title: "Blog 14 Featured",
         subtitle: title || "No Title",
       };
     },

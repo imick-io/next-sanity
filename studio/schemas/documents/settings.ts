@@ -6,11 +6,24 @@ export default defineType({
   title: "Settings",
   type: "document",
   icon: Settings,
+  groups: [
+    {
+      name: "general",
+      title: "General",
+    },
+    {
+      name: "redirects",
+    },
+    {
+      name: "rewrites",
+    },
+  ],
   fields: [
     defineField({
       name: "logo",
       type: "image",
       options: { hotspot: true },
+      group: "general",
       fields: [
         defineField({
           name: "alt",
@@ -36,18 +49,37 @@ export default defineType({
     defineField({
       name: "siteName",
       type: "string",
+      group: "general",
       description: "The name of your site",
       validation: (Rule) => Rule.required().error("Site name is required"),
     }),
     defineField({
       name: "description",
       type: "string",
+      group: "general",
       description: "The description of your site. Used in the footer.",
     }),
     defineField({
       name: "copyright",
       type: "block-content",
+      group: "general",
       description: "The copyright text to display in the footer",
+    }),
+    defineField({
+      name: "redirects",
+      type: "array",
+      group: "redirects",
+      description:
+        "Redirect from one URL to another by changing the URL in the users browser",
+      of: [{ type: "redirect" }],
+    }),
+    defineField({
+      name: "rewrites",
+      type: "array",
+      group: "rewrites",
+      description:
+        "Rewrites act as a URL proxy and mask the destination path, making it appear the user hasn't changed their location on the site. Suitable for file rewrites. For example, /some-file.pdf -> https://cdn.sanity.io/files/some-file.pdf",
+      of: [{ type: "rewrite" }],
     }),
   ],
   preview: {

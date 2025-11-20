@@ -2,6 +2,7 @@ import { ImageResponse } from "next/og";
 import {
   fetchSanityPostBySlug,
   fetchSanityPageBySlug,
+  fetchSanityPostIndex,
   fetchSanitySettings,
 } from "@/sanity/lib/fetch";
 import { urlFor } from "@/sanity/lib/image";
@@ -40,9 +41,10 @@ export async function GET(request: Request) {
 
     const post = await fetchSanityPostBySlug({ slug });
     const page = await fetchSanityPageBySlug({ slug });
+    const postIndex = await fetchSanityPostIndex();
     const settings = await fetchSanitySettings();
 
-    if (!post && !page) {
+    if (!post && !page && !postIndex) {
       return new Response("Post or page not found", { status: 404 });
     }
 
@@ -98,7 +100,7 @@ export async function GET(request: Request) {
                 overflow: "hidden",
               }}
             >
-              {post?.title || page?.meta?.title}
+              {post?.title || page?.meta?.title || postIndex?.title}
             </div>
 
             {/* Description */}
@@ -112,7 +114,9 @@ export async function GET(request: Request) {
                 overflow: "hidden",
               }}
             >
-              {post?.meta?.description || page?.meta?.description}
+              {post?.meta?.description ||
+                page?.meta?.description ||
+                postIndex?.meta?.description}
             </div>
           </div>
 

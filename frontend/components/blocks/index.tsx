@@ -25,15 +25,10 @@ import Feature117 from "@/components/blocks/feature/feature117";
 import Feature157 from "@/components/blocks/feature/feature157";
 import Feature202 from "@/components/blocks/feature/feature202";
 import Blog4 from "@/components/blocks/blog/blog4";
-import AllPosts4 from "@/components/blocks/blog/blog4/all-posts";
 import Blog7 from "@/components/blocks/blog/blog7";
-import AllPosts7 from "@/components/blocks/blog/blog7/all-posts";
 import Blog13 from "@/components/blocks/blog/blog13";
-import AllPosts13 from "@/components/blocks/blog/blog13/all-posts";
 import Blog14 from "@/components/blocks/blog/blog14";
-import AllPosts14 from "@/components/blocks/blog/blog14/all-posts";
 import Blog16 from "@/components/blocks/blog/blog16";
-import AllPosts16 from "@/components/blocks/blog/blog16/all-posts";
 import Changelog1 from "@/components/blocks/changelog/changelog1";
 import Changelog2 from "@/components/blocks/changelog/changelog2";
 import Changelog3 from "@/components/blocks/changelog/changelog3";
@@ -97,15 +92,10 @@ const componentMap: {
   "feature-157": Feature157,
   "feature-202": Feature202,
   "blog-4": Blog4,
-  "all-posts-4": AllPosts4,
   "blog-7": Blog7,
-  "all-posts-7": AllPosts7,
   "blog-13": Blog13,
-  "all-posts-13": AllPosts13,
   "blog-14": Blog14,
-  "all-posts-14": AllPosts14,
   "blog-16": Blog16,
-  "all-posts-16": AllPosts16,
   "changelog-1": Changelog1,
   "changelog-2": Changelog2,
   "changelog-3": Changelog3,
@@ -139,15 +129,7 @@ const componentMap: {
   "timeline-6": Timeline6,
 };
 
-export default function Blocks({
-  blocks,
-  searchParams,
-}: {
-  blocks: Block[];
-  searchParams?: Promise<{
-    page?: string;
-  }>;
-}) {
+export default function Blocks({ blocks }: { blocks: Block[] }) {
   return (
     <>
       {blocks?.map((block) => {
@@ -159,13 +141,7 @@ export default function Blocks({
           );
           return <div data-type={block._type} key={block._key} />;
         }
-        return (
-          <Component
-            {...(block as any)}
-            key={block._key}
-            searchParams={searchParams}
-          />
-        );
+        return <Component {...(block as any)} key={block._key} />;
       })}
     </>
   );

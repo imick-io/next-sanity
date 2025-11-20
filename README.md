@@ -13,7 +13,7 @@ Includes:
 - Fully Integrated Sanity Typegen;
 - Cursor Rules to generate GROQ queries, schemas, types and components.
 
-![Screenshot of Sanity Studio using Presentation Tool to do Visual Editing](https://cdn.sanity.io/images/qsj7puih/production/1169bd414a1d91b5b7232aad6735b0a86de4288a-1366x692.png)
+![Screenshot of Sanity Studio using Presentation Tool to do Visual Editing](https://cdn.sanity.io/images/a03xrv11/sanityblocks/a9bf6332120dbf94711d59f0379fb211ea124acb-1174x759.webp)
 
 [![Next.js][next-js]][next-js-url] [![Sanity][sanity]][sanity-url] [![React][react]][react-url] [![Typescript][typescript]][typescript-url] [![Tailwind][tailwind]][tailwind-url] [![Shadcn][shadcn]][shadcn-url]
 
@@ -153,6 +153,43 @@ pnpm typegen
 
 This will generate `schema.json` file in the `/studio` folder and `sanity.types.ts` file in the `/frontend` folder.
 You need to run this command every time you make changes to the schema and queries. Or when you create a new document type. Otherwise, you will get type errors for frontend.
+
+## Workspace Commands
+
+### Installing Packages
+
+**Frontend:**
+
+```bash
+pnpm i -w <package-name> --filter frontend
+```
+
+**Studio:**
+
+```bash
+pnpm i -w <package-name> --filter studio
+```
+
+**Root:**
+
+```bash
+pnpm i -w <package-name>
+```
+
+### Updating Dependencies
+
+**Update all packages in all workspaces:**
+
+```bash
+pnpm up --latest --recursive
+```
+
+**Update specific workspace:**
+
+```bash
+pnpm up --latest --filter frontend
+pnpm up --latest --filter studio
+```
 
 ## Environment variables
 

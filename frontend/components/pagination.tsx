@@ -5,7 +5,7 @@ import Link from "next/link";
 interface PaginationProps {
   currentPage: number;
   totalPages: number;
-  basePath?: string;
+  createPageUrl: (pageNum: number) => string;
   className?: string;
 }
 
@@ -27,21 +27,10 @@ const getVisiblePages = (current: number, total: number) => {
 export default function Pagination({
   currentPage,
   totalPages,
-  basePath = "",
+  createPageUrl,
   className = "",
 }: PaginationProps) {
   if (totalPages <= 1) return null;
-
-  // Create page URL helper
-  const createPageUrl = (pageNum: number) => {
-    // Page 1 goes to base path without /page suffix
-    // e.g., /blog for page 1, /blog/page/2 for page 2
-    if (pageNum === 1) {
-      // Remove "/page" from basePath to get back to index
-      return basePath.replace(/\/page$/, "");
-    }
-    return `${basePath}/${pageNum}`;
-  };
 
   return (
     <div className={`flex justify-center gap-2 ${className}`}>

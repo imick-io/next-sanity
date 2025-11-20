@@ -4,48 +4,29 @@ import Image from "next/image";
 import { urlFor } from "@/sanity/lib/image";
 import PostDate from "@/components/post-date";
 import Link from "next/link";
-import { PAGE_QUERYResult } from "@/sanity.types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { fetchSanityPosts, fetchSanityPostsCount } from "@/sanity/lib/fetch";
+import { POSTS_QUERYResult } from "@/sanity.types";
 import Pagination from "@/components/pagination";
 
-type AllPosts4Props = Extract<
-  NonNullable<NonNullable<PAGE_QUERYResult>["blocks"]>[number],
-  { _type: "all-posts-4" }
->;
-
 export default async function AllPosts4({
-  padding,
-  searchParams,
-}: AllPosts4Props & {
-  searchParams?: Promise<{
-    page?: string;
-  }>;
+  posts,
+  currentPage,
+  totalPages,
+  createPageUrl,
+}: {
+  posts: POSTS_QUERYResult;
+  currentPage: number;
+  totalPages: number;
+  createPageUrl: (pageNum: number) => string;
 }) {
-  const POSTS_PER_PAGE = 6;
-
-  const currentPage = searchParams
-    ? parseInt((await searchParams).page || "1")
-    : 1;
-
-  const [posts, totalPosts] = await Promise.all([
-    fetchSanityPosts({
-      page: currentPage,
-      limit: POSTS_PER_PAGE,
-    }),
-    fetchSanityPostsCount(),
-  ]);
-
-  const totalPages = Math.ceil(totalPosts / POSTS_PER_PAGE);
-
-  const createPageUrl = (pageNum: number) => {
-    const params = new URLSearchParams();
-    if (pageNum > 1) params.set("page", pageNum.toString());
-    return `/blog${params.toString() ? `?${params.toString()}` : ""}`;
-  };
-
   return (
-    <SectionContainer padding={padding}>
+    <SectionContainer
+      padding={{
+        _type: "section-padding",
+        top: true,
+        bottom: true,
+      }}
+    >
       {posts && posts?.length > 0 && (
         <div className="grid gap-x-4 gap-y-8 md:grid-cols-2 lg:gap-x-6 lg:gap-y-12 xl:grid-cols-3">
           {posts.map((post) => (
@@ -64,7 +45,7 @@ export default async function AllPosts4({
                         post.image?.asset?.metadata?.lqip ? "blur" : undefined
                       }
                       blurDataURL={post.image?.asset?.metadata?.lqip || ""}
-                      className="aspect-[3/2] h-full w-full object-cover object-center"
+                      className="aspect-3/2 h-full w-full object-cover object-center"
                       sizes="(min-width: 1024px) 33vw, 100vw"
                       width={
                         post.image.asset?.metadata?.dimensions?.width || 700
@@ -86,7 +67,7 @@ export default async function AllPosts4({
                 </div>
               )}
               {post.title && (
-                <h2 className="mb-2 line-clamp-3 pt-4 text-lg font-medium break-words md:mb-3 md:pt-4 md:text-2xl lg:pt-4 lg:text-3xl">
+                <h2 className="mb-2 line-clamp-3 pt-4 text-lg font-medium wrap-break-words md:mb-3 md:pt-4 md:text-2xl lg:pt-4 lg:text-3xl">
                   {post.title}
                 </h2>
               )}
@@ -118,7 +99,7 @@ export default async function AllPosts4({
       <Pagination
         currentPage={currentPage}
         totalPages={totalPages}
-        basePath="/blog/page"
+        createPageUrl={createPageUrl}
         className="mt-8"
       />
     </SectionContainer>

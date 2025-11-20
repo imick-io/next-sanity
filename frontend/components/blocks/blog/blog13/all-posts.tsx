@@ -5,47 +5,28 @@ import Image from "next/image";
 import { urlFor } from "@/sanity/lib/image";
 import PostDate from "@/components/post-date";
 import Link from "next/link";
-import { PAGE_QUERYResult } from "@/sanity.types";
-import { fetchSanityPosts, fetchSanityPostsCount } from "@/sanity/lib/fetch";
+import { POSTS_QUERYResult } from "@/sanity.types";
 import Pagination from "@/components/pagination";
 
-type AllPosts13Props = Extract<
-  NonNullable<NonNullable<PAGE_QUERYResult>["blocks"]>[number],
-  { _type: "all-posts-13" }
->;
-
 export default async function AllPosts13({
-  padding,
-  searchParams,
-}: AllPosts13Props & {
-  searchParams?: Promise<{
-    page?: string;
-  }>;
+  posts,
+  currentPage,
+  totalPages,
+  createPageUrl,
+}: {
+  posts: POSTS_QUERYResult;
+  currentPage: number;
+  totalPages: number;
+  createPageUrl: (pageNum: number) => string;
 }) {
-  const POSTS_PER_PAGE = 6;
-
-  const currentPage = searchParams
-    ? parseInt((await searchParams).page || "1")
-    : 1;
-
-  const [posts, totalPosts] = await Promise.all([
-    fetchSanityPosts({
-      page: currentPage,
-      limit: POSTS_PER_PAGE,
-    }),
-    fetchSanityPostsCount(),
-  ]);
-
-  const totalPages = Math.ceil(totalPosts / POSTS_PER_PAGE);
-
-  const createPageUrl = (pageNum: number) => {
-    const params = new URLSearchParams();
-    if (pageNum > 1) params.set("page", pageNum.toString());
-    return `/blog${params.toString() ? `?${params.toString()}` : ""}`;
-  };
-
   return (
-    <SectionContainer padding={padding}>
+    <SectionContainer
+      padding={{
+        _type: "section-padding",
+        top: true,
+        bottom: true,
+      }}
+    >
       {posts && posts?.length > 0 && (
         <div className="mx-auto grid gap-6 lg:grid-cols-3">
           {posts.map((post) => (

@@ -1,6 +1,6 @@
 {
   "name": "sanityblocks",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "SanityBlocks: Next.js + Sanity + shadcnblocks.com",
   "private": true,
   "packageManager": "pnpm@10.19.0",

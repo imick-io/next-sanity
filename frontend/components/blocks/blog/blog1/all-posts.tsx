@@ -5,12 +5,12 @@ import { urlFor } from "@/sanity/lib/image";
 import PostDate from "@/components/post-date";
 import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { POSTS_QUERYResult } from "@/sanity.types";
+import { POSTS_QUERY_RESULT } from "@/sanity.types";
 
 export default async function AllPosts1({
   posts,
 }: {
-  posts: POSTS_QUERYResult;
+  posts: POSTS_QUERY_RESULT;
 }) {
   return (
     <SectionContainer

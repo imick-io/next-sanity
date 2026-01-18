@@ -1,4 +1,4 @@
-import { PAGE_QUERYResult } from "@/sanity.types";
+import { PAGE_QUERY_RESULT } from "@/sanity.types";
 import SectionHeader from "@/components/blocks/section-header";
 import Hero1 from "@/components/blocks/hero/hero1";
 import Logos1 from "@/components/blocks/logo/logos1";
@@ -11,7 +11,7 @@ import Compare1 from "@/components/blocks/compare/compare1";
 import Gallery1 from "@/components/blocks/gallery/gallery1";
 import Timeline1 from "@/components/blocks/timelines/timeline1";
 
-type Block = NonNullable<NonNullable<PAGE_QUERYResult>["blocks"]>[number];
+type Block = NonNullable<NonNullable<PAGE_QUERY_RESULT>["blocks"]>[number];
 
 const componentMap: {
   [K in Block["_type"]]: React.ComponentType<Extract<Block, { _type: K }>>;

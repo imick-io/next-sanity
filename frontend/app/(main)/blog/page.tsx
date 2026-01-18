@@ -49,7 +49,7 @@ export default async function PostIndexPage(props: {
       {page?.sectionHeader && (
         <SectionHeader {...page?.sectionHeader} _key="section-header" />
       )}
-      {page?.layoutVariant === "blog-1" && <AllPosts1 posts={posts} />}
+      <AllPosts1 posts={posts} />
       <Pagination
         currentPage={currentPage}
         totalPages={totalPages}

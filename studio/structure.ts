@@ -69,14 +69,6 @@ export const structure = (S: any, context: any) =>
                 ),
             ])
         ),
-      S.listItem()
-        .title("Changelogs")
-        .schemaType("changelog")
-        .child(
-          S.documentTypeList("changelog")
-            .title("Changelog")
-            .defaultOrdering([{ field: "date", direction: "desc" }])
-        ),
       S.divider({ title: "References" }),
       S.listItem()
         .title("Categories")

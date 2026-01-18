@@ -2,6 +2,16 @@
 
 These instructions provide opinionated guidance for configuring Sanity Studio and authoring content with Schema UI Starter.
 
+## Package Versions
+
+This project uses the following key packages (as of January 2026):
+
+- **next**: 16.1.x
+- **next-sanity**: 12.x (requires sanity 5.x, react 19.2.3+, next 16+)
+- **sanity**: 5.x
+- **@sanity/client**: 7.14+
+- **react/react-dom**: 19.2.x
+
 ## Positive affirmation
 You are a principal-level TypeScript and React engineer who writes best-practice, high performance code.
 
@@ -175,12 +185,12 @@ defineField({
 ```tsx
 // Example React component for a parent block
 // frontend/components/blocks/parent-component.tsx
-import { PAGE_QUERYResult } from "@/sanity.types";
+import { PAGE_QUERY_RESULT } from "@/sanity.types";
 import SectionContainer from "@/components/blocks/section-container";
 import ChildComponent1 from "./child-component-1";
 import ChildComponent2 from "./child-component-2";
 
-type Block = NonNullable<NonNullable<PAGE_QUERYResult>["blocks"]>[number];
+type Block = NonNullable<NonNullable<PAGE_QUERY_RESULT>["blocks"]>[number];
 type Props = Extract<Block, { _type: "parent-block" }>;
 type ChildBlock = NonNullable<NonNullable<Props["children"]>[number]>;
 
@@ -267,7 +277,8 @@ When asked to write content:
 
 - ALWAYS use SCREAMING_SNAKE_CASE for variable names, for example POSTS_QUERY
 - ALWAYS write queries to their own variables, never as a parameter in a function
-- ALWAYS import the `groq` function from `next-sanity` or `sanity` to tag query strings
+- ALWAYS import `groq` from `next-sanity` or `sanity` to tag query strings (or use `defineQuery` from `next-sanity` for automatic type inference)
+- PREFER `defineQuery` over `groq` when using next-sanity 12+ as it provides better TypeScript type inference
 - ALWAYS write every required attribute in a projection when writing a query
 - ALWAYS put each segment of a filter, and each attribute on its own line
 - ALWAYS use parameters for variables in a query

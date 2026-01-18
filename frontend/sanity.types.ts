@@ -13,33 +13,101 @@
  */
 
 // Source: schema.json
+export type Tag = {
+  text?: string;
+  type?: "title" | "badge";
+};
+
+export type Title = {
+  text?: string;
+  element?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p" | "div";
+  size?: "small" | "default" | "large";
+  weight?: "normal" | "medium" | "semibold" | "bold";
+};
+
+export type FeatureContentTag = {
+  text?: string;
+  type?: "title" | "badge";
+};
+
+export type SanityImageAssetReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+};
+
+export type ColumnImage = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "media" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  alt?: string;
+  _type: "image";
+};
+
+export type Meta = {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  image?: MetaImage;
+};
+
+export type MetaImage = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "meta.image.media" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  _type: "image";
+};
+
+export type ObjectImage = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "object.image.media" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  alt?: string;
+  _type: "image";
+};
+
+export type Price = {
+  value?: number;
+  note?: string;
+};
+
+export type Logo = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "logo.media" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  alt?: string;
+  _type: "image";
+};
+
 export type Timeline1 = {
   _type: "timeline-1";
   padding?: SectionPadding;
   title?: string;
   description?: string;
-  links?: Array<{
-    _key: string;
-  } & LinkIcon>;
+  links?: Array<
+    {
+      _key: string;
+    } & LinkIcon
+  >;
   columns?: Array<{
     title?: string;
     description?: string;
-    image?: {
-      asset?: {
-        _ref: string;
-        _type: "reference";
-        _weak?: boolean;
-        [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-      };
-      media?: unknown;
-      hotspot?: SanityImageHotspot;
-      crop?: SanityImageCrop;
-      alt?: string;
-      _type: "image";
-    };
+    image?: ColumnImage;
     _type: "column";
     _key: string;
   }>;
+};
+
+export type CategoryReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "category";
 };
 
 export type Gallery1 = {
@@ -47,40 +115,14 @@ export type Gallery1 = {
   padding?: SectionPadding;
   columns?: Array<{
     title?: string;
-    image?: {
-      asset?: {
-        _ref: string;
-        _type: "reference";
-        _weak?: boolean;
-        [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-      };
-      media?: unknown;
-      hotspot?: SanityImageHotspot;
-      crop?: SanityImageCrop;
-      alt?: string;
-      _type: "image";
-    };
-    logo?: {
-      asset?: {
-        _ref: string;
-        _type: "reference";
-        _weak?: boolean;
-        [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-      };
-      media?: unknown;
-      hotspot?: SanityImageHotspot;
-      crop?: SanityImageCrop;
-      alt?: string;
-      _type: "image";
-    };
+    image?: ColumnImage;
+    logo?: Logo;
     link?: Link;
-    categories?: Array<{
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      _key: string;
-      [internalGroqTypeReferenceTo]?: "category";
-    }>;
+    categories?: Array<
+      {
+        _key: string;
+      } & CategoryReference
+    >;
     _type: "column";
     _key: string;
   }>;
@@ -90,12 +132,7 @@ export type Compare1 = {
   _type: "compare-1";
   padding?: SectionPadding;
   images?: Array<{
-    asset?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-    };
+    asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
@@ -125,10 +162,7 @@ export type Pricing1 = {
     featured?: boolean;
     title?: string;
     description?: string;
-    price?: {
-      value?: number;
-      note?: string;
-    };
+    price?: Price;
     link?: Link;
     listTitle?: string;
     list?: Array<string>;
@@ -137,59 +171,105 @@ export type Pricing1 = {
   }>;
 };
 
+export type PostReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "post";
+};
+
 export type Blog1 = {
   _type: "blog-1";
   padding?: SectionPadding;
   gridColumns?: "grid-cols-2" | "grid-cols-3";
-  posts?: Array<{
-    _ref: string;
-    _type: "reference";
-    _weak?: boolean;
-    _key: string;
-    [internalGroqTypeReferenceTo]?: "post";
-  }>;
+  posts?: Array<
+    {
+      _key: string;
+    } & PostReference
+  >;
 };
 
 export type FeatureImage = {
   _type: "feature-image";
-  image?: {
-    asset?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-    };
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    alt?: string;
-    _type: "image";
-  };
+  image?: ColumnImage;
 };
 
 export type FeatureContent = {
   _type: "feature-content";
   padding?: SectionPadding;
-  iconVariant?: "arrow-down-to-line" | "arrow-right" | "arrow-up-down" | "bell" | "blocks" | "building-2" | "check-circle-2" | "chevron-down" | "chevron-left" | "chevron-right" | "chevron-up" | "circle-dot" | "cloud" | "code" | "compass" | "cpu" | "dribbble" | "external-link" | "git-branch" | "github" | "globe" | "home" | "infinity" | "landmark" | "layout-grid" | "layout-list" | "linkedin" | "list" | "locate-fixed" | "lock" | "messages-square" | "move-right" | "none" | "play" | "play-circle" | "redo" | "repeat" | "rocket" | "scaling" | "scan" | "sparkles" | "star" | "timer" | "trophy" | "twitter" | "users" | "wand-sparkles" | "wrench" | "x-circle" | "zap" | "zoom-in";
-  tag?: {
-    text?: string;
-    type?: "title" | "badge";
-  };
+  iconVariant?:
+    | "arrow-down-to-line"
+    | "arrow-right"
+    | "arrow-up-down"
+    | "bell"
+    | "blocks"
+    | "building-2"
+    | "check-circle-2"
+    | "chevron-down"
+    | "chevron-left"
+    | "chevron-right"
+    | "chevron-up"
+    | "circle-dot"
+    | "cloud"
+    | "code"
+    | "compass"
+    | "cpu"
+    | "dribbble"
+    | "external-link"
+    | "git-branch"
+    | "github"
+    | "globe"
+    | "home"
+    | "infinity"
+    | "landmark"
+    | "layout-grid"
+    | "layout-list"
+    | "linkedin"
+    | "list"
+    | "locate-fixed"
+    | "lock"
+    | "messages-square"
+    | "move-right"
+    | "none"
+    | "play"
+    | "play-circle"
+    | "redo"
+    | "repeat"
+    | "rocket"
+    | "scaling"
+    | "scan"
+    | "sparkles"
+    | "star"
+    | "timer"
+    | "trophy"
+    | "twitter"
+    | "users"
+    | "wand-sparkles"
+    | "wrench"
+    | "x-circle"
+    | "zap"
+    | "zoom-in";
+  tag?: FeatureContentTag;
   title?: string;
   body?: BlockContent;
-  links?: Array<{
-    _key: string;
-  } & Link>;
+  links?: Array<
+    {
+      _key: string;
+    } & Link
+  >;
 };
 
 export type Feature1 = {
   _type: "feature-1";
   padding?: SectionPadding;
-  columns?: Array<{
-    _key: string;
-  } & FeatureContent | {
-    _key: string;
-  } & FeatureImage>;
+  columns?: Array<
+    | ({
+        _key: string;
+      } & FeatureContent)
+    | ({
+        _key: string;
+      } & FeatureImage)
+  >;
 };
 
 export type Logos1 = {
@@ -197,12 +277,7 @@ export type Logos1 = {
   padding?: SectionPadding;
   title?: string;
   images?: Array<{
-    asset?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-    };
+    asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
@@ -212,27 +287,27 @@ export type Logos1 = {
   }>;
 };
 
+export type FaqReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "faq";
+};
+
 export type Faq1 = {
   _type: "faq-1";
   padding?: SectionPadding;
-  faqs?: Array<{
-    _ref: string;
-    _type: "reference";
-    _weak?: boolean;
-    _key: string;
-    [internalGroqTypeReferenceTo]?: "faq";
-  }>;
+  faqs?: Array<
+    {
+      _key: string;
+    } & FaqReference
+  >;
 };
 
 export type Hero1 = {
   _type: "hero-1";
   backgroundImage?: {
-    asset?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-    };
+    asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
@@ -242,37 +317,22 @@ export type Hero1 = {
   title?: string;
   body?: BlockContent;
   image?: {
-    asset?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-    };
+    asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
     alt?: string;
     _type: "image";
   };
-  links?: Array<{
-    _key: string;
-  } & LinkIcon>;
+  links?: Array<
+    {
+      _key: string;
+    } & LinkIcon
+  >;
   tagLine?: string;
   techLogos?: Array<{
     title?: string;
-    image?: {
-      asset?: {
-        _ref: string;
-        _type: "reference";
-        _weak?: boolean;
-        [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-      };
-      media?: unknown;
-      hotspot?: SanityImageHotspot;
-      crop?: SanityImageCrop;
-      alt?: string;
-      _type: "image";
-    };
+    image?: ObjectImage;
     link?: Link;
     _key: string;
   }>;
@@ -284,20 +344,14 @@ export type SectionHeader = {
   sectionWidth?: "default" | "narrow";
   stackAlign?: "left" | "center";
   direction?: "column" | "row";
-  tag?: {
-    text?: string;
-    type?: "title" | "badge";
-  };
-  title?: {
-    text?: string;
-    element?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p" | "div";
-    size?: "small" | "default" | "large";
-    weight?: "normal" | "medium" | "semibold" | "bold";
-  };
+  tag?: Tag;
+  title?: Title;
   description?: string;
-  links?: Array<{
-    _key: string;
-  } & LinkIcon>;
+  links?: Array<
+    {
+      _key: string;
+    } & LinkIcon
+  >;
 };
 
 export type Rewrite = {
@@ -319,31 +373,87 @@ export type SectionPadding = {
   bottom?: boolean;
 };
 
-export type ButtonVariant = "default" | "destructive" | "outline" | "secondary" | "ghost" | "link";
+export type ButtonVariant =
+  | "default"
+  | "destructive"
+  | "outline"
+  | "secondary"
+  | "ghost"
+  | "link";
 
 export type LinkGroup = {
   _type: "link-group";
   title?: string;
-  links?: Array<{
-    _key: string;
-  } & LinkIcon>;
+  links?: Array<
+    {
+      _key: string;
+    } & LinkIcon
+  >;
+};
+
+export type PageReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "page";
 };
 
 export type LinkIcon = {
   _type: "link-icon";
-  iconVariant?: "arrow-down-to-line" | "arrow-right" | "arrow-up-down" | "bell" | "blocks" | "building-2" | "check-circle-2" | "chevron-down" | "chevron-left" | "chevron-right" | "chevron-up" | "circle-dot" | "cloud" | "code" | "compass" | "cpu" | "dribbble" | "external-link" | "git-branch" | "github" | "globe" | "home" | "infinity" | "landmark" | "layout-grid" | "layout-list" | "linkedin" | "list" | "locate-fixed" | "lock" | "messages-square" | "move-right" | "none" | "play" | "play-circle" | "redo" | "repeat" | "rocket" | "scaling" | "scan" | "sparkles" | "star" | "timer" | "trophy" | "twitter" | "users" | "wand-sparkles" | "wrench" | "x-circle" | "zap" | "zoom-in";
+  iconVariant?:
+    | "arrow-down-to-line"
+    | "arrow-right"
+    | "arrow-up-down"
+    | "bell"
+    | "blocks"
+    | "building-2"
+    | "check-circle-2"
+    | "chevron-down"
+    | "chevron-left"
+    | "chevron-right"
+    | "chevron-up"
+    | "circle-dot"
+    | "cloud"
+    | "code"
+    | "compass"
+    | "cpu"
+    | "dribbble"
+    | "external-link"
+    | "git-branch"
+    | "github"
+    | "globe"
+    | "home"
+    | "infinity"
+    | "landmark"
+    | "layout-grid"
+    | "layout-list"
+    | "linkedin"
+    | "list"
+    | "locate-fixed"
+    | "lock"
+    | "messages-square"
+    | "move-right"
+    | "none"
+    | "play"
+    | "play-circle"
+    | "redo"
+    | "repeat"
+    | "rocket"
+    | "scaling"
+    | "scan"
+    | "sparkles"
+    | "star"
+    | "timer"
+    | "trophy"
+    | "twitter"
+    | "users"
+    | "wand-sparkles"
+    | "wrench"
+    | "x-circle"
+    | "zap"
+    | "zoom-in";
   isExternal?: boolean;
-  internalLink?: {
-    _ref: string;
-    _type: "reference";
-    _weak?: boolean;
-    [internalGroqTypeReferenceTo]?: "page";
-  } | {
-    _ref: string;
-    _type: "reference";
-    _weak?: boolean;
-    [internalGroqTypeReferenceTo]?: "post";
-  };
+  internalLink?: PageReference | PostReference;
   title?: string;
   description?: string;
   href?: string;
@@ -354,78 +464,59 @@ export type LinkIcon = {
 export type Link = {
   _type: "link";
   isExternal?: boolean;
-  internalLink?: {
-    _ref: string;
-    _type: "reference";
-    _weak?: boolean;
-    [internalGroqTypeReferenceTo]?: "page";
-  } | {
-    _ref: string;
-    _type: "reference";
-    _weak?: boolean;
-    [internalGroqTypeReferenceTo]?: "post";
-  };
+  internalLink?: PageReference | PostReference;
   title?: string;
   href?: string;
   target?: boolean;
   buttonVariant?: ButtonVariant;
 };
 
-export type BlockContent = Array<{
-  children?: Array<{
-    marks?: Array<string>;
-    text?: string;
-    _type: "span";
-    _key: string;
-  }>;
-  style?: "normal" | "h1" | "h2" | "h3" | "h4" | "blockquote";
-  listItem?: "bullet" | "number";
-  markDefs?: Array<{
-    isExternal?: boolean;
-    internalLink?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "page";
-    } | {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "post";
-    };
-    href?: string;
-    target?: boolean;
-    _type: "link";
-    _key: string;
-  }>;
-  level?: number;
-  _type: "block";
-  _key: string;
-} | {
-  asset?: {
-    _ref: string;
-    _type: "reference";
-    _weak?: boolean;
-    [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-  };
-  media?: unknown;
-  hotspot?: SanityImageHotspot;
-  crop?: SanityImageCrop;
-  alt?: string;
-  _type: "image";
-  _key: string;
-} | {
-  title?: string;
-  description?: string;
-  _type: "alert";
-  _key: string;
-} | {
-  videoId?: string;
-  _type: "youtube";
-  _key: string;
-} | {
-  _key: string;
-} & Code>;
+export type BlockContent = Array<
+  | {
+      children?: Array<{
+        marks?: Array<string>;
+        text?: string;
+        _type: "span";
+        _key: string;
+      }>;
+      style?: "normal" | "h1" | "h2" | "h3" | "h4" | "blockquote";
+      listItem?: "bullet" | "number";
+      markDefs?: Array<{
+        isExternal?: boolean;
+        internalLink?: PageReference | PostReference;
+        href?: string;
+        target?: boolean;
+        _type: "link";
+        _key: string;
+      }>;
+      level?: number;
+      _type: "block";
+      _key: string;
+    }
+  | {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      alt?: string;
+      _type: "image";
+      _key: string;
+    }
+  | {
+      title?: string;
+      description?: string;
+      _type: "alert";
+      _key: string;
+    }
+  | {
+      videoId?: string;
+      _type: "youtube";
+      _key: string;
+    }
+  | ({
+      _key: string;
+    } & Code)
+>;
 
 export type Banner = {
   _id: string;
@@ -448,22 +539,12 @@ export type Team = {
   title?: string;
   description?: string;
   slug?: Slug;
-  image?: {
-    asset?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-    };
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    alt?: string;
-    _type: "image";
-  };
-  links?: Array<{
-    _key: string;
-  } & LinkIcon>;
+  image?: ColumnImage;
+  links?: Array<
+    {
+      _key: string;
+    } & LinkIcon
+  >;
   orderRank?: string;
 };
 
@@ -489,23 +570,7 @@ export type Contact = {
     link?: Link;
     _key: string;
   }>;
-  meta?: {
-    title?: string;
-    description?: string;
-    noindex?: boolean;
-    image?: {
-      asset?: {
-        _ref: string;
-        _type: "reference";
-        _weak?: boolean;
-        [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-      };
-      media?: unknown;
-      hotspot?: SanityImageHotspot;
-      crop?: SanityImageCrop;
-      _type: "image";
-    };
-  };
+  meta?: Meta;
 };
 
 export type Settings = {
@@ -515,12 +580,7 @@ export type Settings = {
   _updatedAt: string;
   _rev: string;
   logo?: {
-    asset?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-    };
+    asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
@@ -532,12 +592,16 @@ export type Settings = {
   siteName?: string;
   description?: string;
   copyright?: BlockContent;
-  redirects?: Array<{
-    _key: string;
-  } & Redirect>;
-  rewrites?: Array<{
-    _key: string;
-  } & Rewrite>;
+  redirects?: Array<
+    {
+      _key: string;
+    } & Redirect
+  >;
+  rewrites?: Array<
+    {
+      _key: string;
+    } & Rewrite
+  >;
 };
 
 export type SanityImageCrop = {
@@ -562,14 +626,19 @@ export type Footer = {
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
-  links?: Array<{
-    _key: string;
-  } & Link | {
-    _key: string;
-  } & LinkGroup>;
-  bottomLinks?: Array<{
-    _key: string;
-  } & Link>;
+  links?: Array<
+    | ({
+        _key: string;
+      } & Link)
+    | ({
+        _key: string;
+      } & LinkGroup)
+  >;
+  bottomLinks?: Array<
+    {
+      _key: string;
+    } & Link
+  >;
 };
 
 export type Header = {
@@ -578,14 +647,19 @@ export type Header = {
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
-  links?: Array<{
-    _key: string;
-  } & Link | {
-    _key: string;
-  } & LinkGroup>;
-  ctaLinks?: Array<{
-    _key: string;
-  } & Link>;
+  links?: Array<
+    | ({
+        _key: string;
+      } & Link)
+    | ({
+        _key: string;
+      } & LinkGroup)
+  >;
+  ctaLinks?: Array<
+    {
+      _key: string;
+    } & Link
+  >;
 };
 
 export type Testimonial = {
@@ -597,22 +671,26 @@ export type Testimonial = {
   name?: string;
   username?: string;
   company?: string;
-  image?: {
-    asset?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-    };
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    alt?: string;
-    _type: "image";
-  };
+  image?: ColumnImage;
   text?: string;
   rating?: number;
-  color?: "red" | "redLight" | "amber" | "amberLight" | "green" | "greenLight" | "blue" | "blueLight" | "indigo" | "indigoLight" | "purple" | "purpleLight" | "cyan" | "cyanLight" | "orange" | "orangeLight";
+  color?:
+    | "red"
+    | "redLight"
+    | "amber"
+    | "amberLight"
+    | "green"
+    | "greenLight"
+    | "blue"
+    | "blueLight"
+    | "indigo"
+    | "indigoLight"
+    | "purple"
+    | "purpleLight"
+    | "cyan"
+    | "cyanLight"
+    | "orange"
+    | "orangeLight";
   orderRank?: string;
 };
 
@@ -634,7 +712,23 @@ export type Category = {
   _updatedAt: string;
   _rev: string;
   title?: string;
-  color?: "red" | "redLight" | "amber" | "amberLight" | "green" | "greenLight" | "blue" | "blueLight" | "indigo" | "indigoLight" | "purple" | "purpleLight" | "cyan" | "cyanLight" | "orange" | "orangeLight";
+  color?:
+    | "red"
+    | "redLight"
+    | "amber"
+    | "amberLight"
+    | "green"
+    | "greenLight"
+    | "blue"
+    | "blueLight"
+    | "indigo"
+    | "indigoLight"
+    | "purple"
+    | "purpleLight"
+    | "cyan"
+    | "cyanLight"
+    | "orange"
+    | "orangeLight";
   orderRank?: string;
 };
 
@@ -647,23 +741,7 @@ export type PostIndex = {
   title?: string;
   sectionHeader?: SectionHeader;
   layoutVariant?: "blog-4" | "blog-7" | "blog-13" | "blog-14" | "blog-16";
-  meta?: {
-    title?: string;
-    description?: string;
-    noindex?: boolean;
-    image?: {
-      asset?: {
-        _ref: string;
-        _type: "reference";
-        _weak?: boolean;
-        [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-      };
-      media?: unknown;
-      hotspot?: SanityImageHotspot;
-      crop?: SanityImageCrop;
-      _type: "image";
-    };
-  };
+  meta?: Meta;
 };
 
 export type Page = {
@@ -674,47 +752,50 @@ export type Page = {
   _rev: string;
   title?: string;
   slug?: Slug;
-  blocks?: Array<{
-    _key: string;
-  } & SectionHeader | {
-    _key: string;
-  } & Blog1 | {
-    _key: string;
-  } & Compare1 | {
-    _key: string;
-  } & Faq1 | {
-    _key: string;
-  } & Feature1 | {
-    _key: string;
-  } & Gallery1 | {
-    _key: string;
-  } & Hero1 | {
-    _key: string;
-  } & Logos1 | {
-    _key: string;
-  } & Pricing1 | {
-    _key: string;
-  } & Team1 | {
-    _key: string;
-  } & Timeline1>;
-  meta?: {
-    title?: string;
-    description?: string;
-    noindex?: boolean;
-    image?: {
-      asset?: {
-        _ref: string;
-        _type: "reference";
-        _weak?: boolean;
-        [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-      };
-      media?: unknown;
-      hotspot?: SanityImageHotspot;
-      crop?: SanityImageCrop;
-      _type: "image";
-    };
-  };
+  blocks?: Array<
+    | ({
+        _key: string;
+      } & SectionHeader)
+    | ({
+        _key: string;
+      } & Blog1)
+    | ({
+        _key: string;
+      } & Compare1)
+    | ({
+        _key: string;
+      } & Faq1)
+    | ({
+        _key: string;
+      } & Feature1)
+    | ({
+        _key: string;
+      } & Gallery1)
+    | ({
+        _key: string;
+      } & Hero1)
+    | ({
+        _key: string;
+      } & Logos1)
+    | ({
+        _key: string;
+      } & Pricing1)
+    | ({
+        _key: string;
+      } & Team1)
+    | ({
+        _key: string;
+      } & Timeline1)
+  >;
+  meta?: Meta;
   orderRank?: string;
+};
+
+export type AuthorReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "author";
 };
 
 export type Post = {
@@ -726,50 +807,15 @@ export type Post = {
   title?: string;
   slug?: Slug;
   excerpt?: string;
-  author?: {
-    _ref: string;
-    _type: "reference";
-    _weak?: boolean;
-    [internalGroqTypeReferenceTo]?: "author";
-  };
-  image?: {
-    asset?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-    };
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    alt?: string;
-    _type: "image";
-  };
-  categories?: Array<{
-    _ref: string;
-    _type: "reference";
-    _weak?: boolean;
-    _key: string;
-    [internalGroqTypeReferenceTo]?: "category";
-  }>;
+  author?: AuthorReference;
+  image?: ColumnImage;
+  categories?: Array<
+    {
+      _key: string;
+    } & CategoryReference
+  >;
   body?: BlockContent;
-  meta?: {
-    title?: string;
-    description?: string;
-    noindex?: boolean;
-    image?: {
-      asset?: {
-        _ref: string;
-        _type: "reference";
-        _weak?: boolean;
-        [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-      };
-      media?: unknown;
-      hotspot?: SanityImageHotspot;
-      crop?: SanityImageCrop;
-      _type: "image";
-    };
-  };
+  meta?: Meta;
 };
 
 export type Author = {
@@ -781,19 +827,7 @@ export type Author = {
   name?: string;
   title?: string;
   slug?: Slug;
-  image?: {
-    asset?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-    };
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    alt?: string;
-    _type: "image";
-  };
+  image?: ColumnImage;
   orderRank?: string;
 };
 
@@ -847,6 +881,7 @@ export type SanityImageMetadata = {
   palette?: SanityImagePalette;
   lqip?: string;
   blurHash?: string;
+  thumbHash?: string;
   hasAlpha?: boolean;
   isOpaque?: boolean;
 };
@@ -910,12 +945,82 @@ export type Geopoint = {
   alt?: number;
 };
 
-export type AllSanitySchemaTypes = Timeline1 | Gallery1 | Compare1 | Team1 | Pricing1 | Blog1 | FeatureImage | FeatureContent | Feature1 | Logos1 | Faq1 | Hero1 | SectionHeader | Rewrite | Redirect | SectionPadding | ButtonVariant | LinkGroup | LinkIcon | Link | BlockContent | Banner | Team | Slug | Contact | Settings | SanityImageCrop | SanityImageHotspot | Footer | Header | Testimonial | Faq | Category | PostIndex | Page | Post | Author | MediaTag | Code | SanityImagePaletteSwatch | SanityImagePalette | SanityImageDimensions | SanityImageMetadata | SanityFileAsset | SanityAssetSourceData | SanityImageAsset | Geopoint;
+export type AllSanitySchemaTypes =
+  | Tag
+  | Title
+  | FeatureContentTag
+  | SanityImageAssetReference
+  | ColumnImage
+  | Meta
+  | MetaImage
+  | ObjectImage
+  | Price
+  | Logo
+  | Timeline1
+  | CategoryReference
+  | Gallery1
+  | Compare1
+  | Team1
+  | Pricing1
+  | PostReference
+  | Blog1
+  | FeatureImage
+  | FeatureContent
+  | Feature1
+  | Logos1
+  | FaqReference
+  | Faq1
+  | Hero1
+  | SectionHeader
+  | Rewrite
+  | Redirect
+  | SectionPadding
+  | ButtonVariant
+  | LinkGroup
+  | PageReference
+  | LinkIcon
+  | Link
+  | BlockContent
+  | Banner
+  | Team
+  | Slug
+  | Contact
+  | Settings
+  | SanityImageCrop
+  | SanityImageHotspot
+  | Footer
+  | Header
+  | Testimonial
+  | Faq
+  | Category
+  | PostIndex
+  | Page
+  | AuthorReference
+  | Post
+  | Author
+  | MediaTag
+  | Code
+  | SanityImagePaletteSwatch
+  | SanityImagePalette
+  | SanityImageDimensions
+  | SanityImageMetadata
+  | SanityFileAsset
+  | SanityAssetSourceData
+  | SanityImageAsset
+  | Geopoint;
+
 export declare const internalGroqTypeReferenceTo: unique symbol;
+
+type ArrayOf<T> = Array<
+  T & {
+    _key: string;
+  }
+>;
+
 // Source: ../frontend/sanity/queries/banner.ts
 // Variable: BANNER_QUERY
 // Query: *[_type == "banner"]{    _type,    _key,    title,    description,    link{          _key,    ...,    "href": select(      isExternal => href,      @.internalLink->slug.current == "index" => "/",      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,      "/" + @.internalLink->slug.current    ),    }  }
-export type BANNER_QUERYResult = Array<{
+export type BANNER_QUERY_RESULT = Array<{
   _type: "banner";
   _key: null;
   title: string | null;
@@ -924,17 +1029,7 @@ export type BANNER_QUERYResult = Array<{
     _key: null;
     _type: "link";
     isExternal?: boolean;
-    internalLink?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "page";
-    } | {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "post";
-    };
+    internalLink?: PageReference | PostReference;
     title?: string;
     href: string | "/" | null;
     target?: boolean;
@@ -945,7 +1040,7 @@ export type BANNER_QUERYResult = Array<{
 // Source: ../frontend/sanity/queries/contact.ts
 // Variable: CONTACT_QUERY
 // Query: *[_type == "contact"][0]{  tagline,  title,  description,  contactMethods[]{    icon,    title,    description,    link {          _key,    ...,    "href": select(      isExternal => href,      @.internalLink->slug.current == "index" => "/",      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,      "/" + @.internalLink->slug.current    )    }  },    meta{    title,    description,    noindex,    image{        ...,  asset->{    _id,    url,    mimeType,    metadata {      lqip,      dimensions {        width,        height      }    }  }    }  },}
-export type CONTACT_QUERYResult = {
+export type CONTACT_QUERY_RESULT = {
   tagline: string | null;
   title: string | null;
   description: string | null;
@@ -957,17 +1052,7 @@ export type CONTACT_QUERYResult = {
       _key: null;
       _type: "link";
       isExternal?: boolean;
-      internalLink?: {
-        _ref: string;
-        _type: "reference";
-        _weak?: boolean;
-        [internalGroqTypeReferenceTo]?: "page";
-      } | {
-        _ref: string;
-        _type: "reference";
-        _weak?: boolean;
-        [internalGroqTypeReferenceTo]?: "post";
-      };
+      internalLink?: PageReference | PostReference;
       title?: string;
       href: string | "/" | null;
       target?: boolean;
@@ -991,7 +1076,7 @@ export type CONTACT_QUERYResult = {
           } | null;
         } | null;
       } | null;
-      media?: unknown;
+      media?: unknown; // Unable to locate the referenced type "meta.image.media" in schema
       hotspot?: SanityImageHotspot;
       crop?: SanityImageCrop;
       _type: "image";
@@ -1002,70 +1087,94 @@ export type CONTACT_QUERYResult = {
 // Source: ../frontend/sanity/queries/footer.ts
 // Variable: FOOTER_QUERY
 // Query: *[_type == "footer"][0]{    _type,    links[]{          _key,    ...,    "href": select(      isExternal => href,      @.internalLink->slug.current == "index" => "/",      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,      "/" + @.internalLink->slug.current    ),      _type == "link-group" => {        links[]{              _key,    ...,    "href": select(      isExternal => href,      @.internalLink->slug.current == "index" => "/",      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,      "/" + @.internalLink->slug.current    )        }      }    },    bottomLinks[]{          _key,    ...,    "href": select(      isExternal => href,      @.internalLink->slug.current == "index" => "/",      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,      "/" + @.internalLink->slug.current    )    },  }
-export type FOOTER_QUERYResult = {
+export type FOOTER_QUERY_RESULT = {
   _type: "footer";
-  links: Array<{
-    _key: string;
-    _type: "link-group";
-    title?: string;
-    links: Array<{
-      _key: string;
-      _type: "link-icon";
-      iconVariant?: "arrow-down-to-line" | "arrow-right" | "arrow-up-down" | "bell" | "blocks" | "building-2" | "check-circle-2" | "chevron-down" | "chevron-left" | "chevron-right" | "chevron-up" | "circle-dot" | "cloud" | "code" | "compass" | "cpu" | "dribbble" | "external-link" | "git-branch" | "github" | "globe" | "home" | "infinity" | "landmark" | "layout-grid" | "layout-list" | "linkedin" | "list" | "locate-fixed" | "lock" | "messages-square" | "move-right" | "none" | "play-circle" | "play" | "redo" | "repeat" | "rocket" | "scaling" | "scan" | "sparkles" | "star" | "timer" | "trophy" | "twitter" | "users" | "wand-sparkles" | "wrench" | "x-circle" | "zap" | "zoom-in";
-      isExternal?: boolean;
-      internalLink?: {
-        _ref: string;
-        _type: "reference";
-        _weak?: boolean;
-        [internalGroqTypeReferenceTo]?: "page";
-      } | {
-        _ref: string;
-        _type: "reference";
-        _weak?: boolean;
-        [internalGroqTypeReferenceTo]?: "post";
-      };
-      title?: string;
-      description?: string;
-      href: string | "/" | null;
-      target?: boolean;
-      buttonVariant?: ButtonVariant;
-    }> | null;
-    href: null;
-  } | {
-    _key: string;
-    _type: "link";
-    isExternal?: boolean;
-    internalLink?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "page";
-    } | {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "post";
-    };
-    title?: string;
-    href: string | "/" | null;
-    target?: boolean;
-    buttonVariant?: ButtonVariant;
-  }> | null;
+  links: Array<
+    | {
+        _key: string;
+        _type: "link-group";
+        title?: string;
+        links: Array<{
+          _key: string;
+          _type: "link-icon";
+          iconVariant?:
+            | "arrow-down-to-line"
+            | "arrow-right"
+            | "arrow-up-down"
+            | "bell"
+            | "blocks"
+            | "building-2"
+            | "check-circle-2"
+            | "chevron-down"
+            | "chevron-left"
+            | "chevron-right"
+            | "chevron-up"
+            | "circle-dot"
+            | "cloud"
+            | "code"
+            | "compass"
+            | "cpu"
+            | "dribbble"
+            | "external-link"
+            | "git-branch"
+            | "github"
+            | "globe"
+            | "home"
+            | "infinity"
+            | "landmark"
+            | "layout-grid"
+            | "layout-list"
+            | "linkedin"
+            | "list"
+            | "locate-fixed"
+            | "lock"
+            | "messages-square"
+            | "move-right"
+            | "none"
+            | "play-circle"
+            | "play"
+            | "redo"
+            | "repeat"
+            | "rocket"
+            | "scaling"
+            | "scan"
+            | "sparkles"
+            | "star"
+            | "timer"
+            | "trophy"
+            | "twitter"
+            | "users"
+            | "wand-sparkles"
+            | "wrench"
+            | "x-circle"
+            | "zap"
+            | "zoom-in";
+          isExternal?: boolean;
+          internalLink?: PageReference | PostReference;
+          title?: string;
+          description?: string;
+          href: string | "/" | null;
+          target?: boolean;
+          buttonVariant?: ButtonVariant;
+        }> | null;
+        href: null;
+      }
+    | {
+        _key: string;
+        _type: "link";
+        isExternal?: boolean;
+        internalLink?: PageReference | PostReference;
+        title?: string;
+        href: string | "/" | null;
+        target?: boolean;
+        buttonVariant?: ButtonVariant;
+      }
+  > | null;
   bottomLinks: Array<{
     _key: string;
     _type: "link";
     isExternal?: boolean;
-    internalLink?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "page";
-    } | {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "post";
-    };
+    internalLink?: PageReference | PostReference;
     title?: string;
     href: string | "/" | null;
     target?: boolean;
@@ -1076,70 +1185,94 @@ export type FOOTER_QUERYResult = {
 // Source: ../frontend/sanity/queries/header.ts
 // Variable: HEADER_QUERY
 // Query: *[_type == "header"][0]{    _type,    links[]{          _key,    ...,    "href": select(      isExternal => href,      @.internalLink->slug.current == "index" => "/",      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,      "/" + @.internalLink->slug.current    ),      _type == "link-group" => {        links[]{              _key,    ...,    "href": select(      isExternal => href,      @.internalLink->slug.current == "index" => "/",      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,      "/" + @.internalLink->slug.current    )        }      }    },    ctaLinks[]{          _key,    ...,    "href": select(      isExternal => href,      @.internalLink->slug.current == "index" => "/",      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,      "/" + @.internalLink->slug.current    )    },  }
-export type HEADER_QUERYResult = {
+export type HEADER_QUERY_RESULT = {
   _type: "header";
-  links: Array<{
-    _key: string;
-    _type: "link-group";
-    title?: string;
-    links: Array<{
-      _key: string;
-      _type: "link-icon";
-      iconVariant?: "arrow-down-to-line" | "arrow-right" | "arrow-up-down" | "bell" | "blocks" | "building-2" | "check-circle-2" | "chevron-down" | "chevron-left" | "chevron-right" | "chevron-up" | "circle-dot" | "cloud" | "code" | "compass" | "cpu" | "dribbble" | "external-link" | "git-branch" | "github" | "globe" | "home" | "infinity" | "landmark" | "layout-grid" | "layout-list" | "linkedin" | "list" | "locate-fixed" | "lock" | "messages-square" | "move-right" | "none" | "play-circle" | "play" | "redo" | "repeat" | "rocket" | "scaling" | "scan" | "sparkles" | "star" | "timer" | "trophy" | "twitter" | "users" | "wand-sparkles" | "wrench" | "x-circle" | "zap" | "zoom-in";
-      isExternal?: boolean;
-      internalLink?: {
-        _ref: string;
-        _type: "reference";
-        _weak?: boolean;
-        [internalGroqTypeReferenceTo]?: "page";
-      } | {
-        _ref: string;
-        _type: "reference";
-        _weak?: boolean;
-        [internalGroqTypeReferenceTo]?: "post";
-      };
-      title?: string;
-      description?: string;
-      href: string | "/" | null;
-      target?: boolean;
-      buttonVariant?: ButtonVariant;
-    }> | null;
-    href: null;
-  } | {
-    _key: string;
-    _type: "link";
-    isExternal?: boolean;
-    internalLink?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "page";
-    } | {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "post";
-    };
-    title?: string;
-    href: string | "/" | null;
-    target?: boolean;
-    buttonVariant?: ButtonVariant;
-  }> | null;
+  links: Array<
+    | {
+        _key: string;
+        _type: "link-group";
+        title?: string;
+        links: Array<{
+          _key: string;
+          _type: "link-icon";
+          iconVariant?:
+            | "arrow-down-to-line"
+            | "arrow-right"
+            | "arrow-up-down"
+            | "bell"
+            | "blocks"
+            | "building-2"
+            | "check-circle-2"
+            | "chevron-down"
+            | "chevron-left"
+            | "chevron-right"
+            | "chevron-up"
+            | "circle-dot"
+            | "cloud"
+            | "code"
+            | "compass"
+            | "cpu"
+            | "dribbble"
+            | "external-link"
+            | "git-branch"
+            | "github"
+            | "globe"
+            | "home"
+            | "infinity"
+            | "landmark"
+            | "layout-grid"
+            | "layout-list"
+            | "linkedin"
+            | "list"
+            | "locate-fixed"
+            | "lock"
+            | "messages-square"
+            | "move-right"
+            | "none"
+            | "play-circle"
+            | "play"
+            | "redo"
+            | "repeat"
+            | "rocket"
+            | "scaling"
+            | "scan"
+            | "sparkles"
+            | "star"
+            | "timer"
+            | "trophy"
+            | "twitter"
+            | "users"
+            | "wand-sparkles"
+            | "wrench"
+            | "x-circle"
+            | "zap"
+            | "zoom-in";
+          isExternal?: boolean;
+          internalLink?: PageReference | PostReference;
+          title?: string;
+          description?: string;
+          href: string | "/" | null;
+          target?: boolean;
+          buttonVariant?: ButtonVariant;
+        }> | null;
+        href: null;
+      }
+    | {
+        _key: string;
+        _type: "link";
+        isExternal?: boolean;
+        internalLink?: PageReference | PostReference;
+        title?: string;
+        href: string | "/" | null;
+        target?: boolean;
+        buttonVariant?: ButtonVariant;
+      }
+  > | null;
   ctaLinks: Array<{
     _key: string;
     _type: "link";
     isExternal?: boolean;
-    internalLink?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "page";
-    } | {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "post";
-    };
+    internalLink?: PageReference | PostReference;
     title?: string;
     href: string | "/" | null;
     target?: boolean;
@@ -1150,44 +1283,509 @@ export type HEADER_QUERYResult = {
 // Source: ../frontend/sanity/queries/page.ts
 // Variable: PAGE_QUERY
 // Query: *[_type == "page" && slug.current == $slug][0]{      blocks[]{      _type == "section-header" => {    _type,    _key,    padding,    sectionWidth,    stackAlign,    direction,    tag,    title,    description,    links[]{          _key,    ...,    "href": select(      isExternal => href,      @.internalLink->slug.current == "index" => "/",      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,      "/" + @.internalLink->slug.current    )    },  },      _type == "hero-1" => {    _type,    _key,    backgroundImage{        ...,  asset->{    _id,    url,    mimeType,    metadata {      lqip,      dimensions {        width,        height      }    }  }    },    tagLine,    title,    body[]{        ...,  markDefs[]{    ...,    _type == "link" => {          _key,    ...,    "href": select(      isExternal => href,      @.internalLink->slug.current == "index" => "/",      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,      "/" + @.internalLink->slug.current    )    }  },  _type == "image" => {      ...,  asset->{    _id,    url,    mimeType,    metadata {      lqip,      dimensions {        width,        height      }    }  }  }    },    image{        ...,  asset->{    _id,    url,    mimeType,    metadata {      lqip,      dimensions {        width,        height      }    }  }    },    links[]{          _key,    ...,    "href": select(      isExternal => href,      @.internalLink->slug.current == "index" => "/",      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,      "/" + @.internalLink->slug.current    )    },    techLogos[]{      _key,      title,      link,      image{          ...,  asset->{    _id,    url,    mimeType,    metadata {      lqip,      dimensions {        width,        height      }    }  }      }    }  },      _type == "faq-1" => {    _type,    _key,    padding,    faqs[]->{      _id,      title,      body[]{          ...,  markDefs[]{    ...,    _type == "link" => {          _key,    ...,    "href": select(      isExternal => href,      @.internalLink->slug.current == "index" => "/",      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,      "/" + @.internalLink->slug.current    )    }  },  _type == "image" => {      ...,  asset->{    _id,    url,    mimeType,    metadata {      lqip,      dimensions {        width,        height      }    }  }  }      },    },  },      _type == "logos-1" => {    _type,    _key,    padding,    title,    images[]{        ...,  asset->{    _id,    url,    mimeType,    metadata {      lqip,      dimensions {        width,        height      }    }  }    },  },      _type == "feature-1" => {    _type,    _key,    padding,    columns[]{        _type == "feature-content" => {    _type,    _key,    padding,    iconVariant,    tag,    title,    body[]{        ...,  markDefs[]{    ...,    _type == "link" => {          _key,    ...,    "href": select(      isExternal => href,      @.internalLink->slug.current == "index" => "/",      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,      "/" + @.internalLink->slug.current    )    }  },  _type == "image" => {      ...,  asset->{    _id,    url,    mimeType,    metadata {      lqip,      dimensions {        width,        height      }    }  }  }    },    links[]{          _key,    ...,    "href": select(      isExternal => href,      @.internalLink->slug.current == "index" => "/",      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,      "/" + @.internalLink->slug.current    )    },  },        _type == "feature-image" => {    _type,    _key,    image{        ...,  asset->{    _id,    url,    mimeType,    metadata {      lqip,      dimensions {        width,        height      }    }  }    },  },    },  },      _type == "blog-1" => {    _type,    _key,    padding,    gridColumns,    posts[]->{      _id,      _createdAt,      title,      slug,      excerpt,      image{          ...,  asset->{    _id,    url,    mimeType,    metadata {      lqip,      dimensions {        width,        height      }    }  }      },      categories[]->{        _id,        title,      },      author->{        _id,        name,        image{            ...,  asset->{    _id,    url,    mimeType,    metadata {      lqip,      dimensions {        width,        height      }    }  }        }      }    },  },      _type == "pricing-1" => {    _type,    _key,    padding,    columns[]{      _key,      featured,      title,      description,      price{        value,        note,      },      link{            _key,    ...,    "href": select(      isExternal => href,      @.internalLink->slug.current == "index" => "/",      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,      "/" + @.internalLink->slug.current    ),      },      listTitle,      list,    },  },      _type == "team-1" => {    _type,    _key,    padding  },      _type == "compare-1" => {    _type,    _key,    padding,    images[]{        ...,  asset->{    _id,    url,    mimeType,    metadata {      lqip,      dimensions {        width,        height      }    }  }    },    columns[]{      _key,      label,      primary,      secondary,      hasIcon,    },  },      _type == "gallery-1" => {    _type,    _key,    padding,    columns[]{      _key,      title,      image{          ...,  asset->{    _id,    url,    mimeType,    metadata {      lqip,      dimensions {        width,        height      }    }  }      },      logo{          ...,  asset->{    _id,    url,    mimeType,    metadata {      lqip,      dimensions {        width,        height      }    }  }      },      link{            _key,    ...,    "href": select(      isExternal => href,      @.internalLink->slug.current == "index" => "/",      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,      "/" + @.internalLink->slug.current    ),      },      categories[]->{        _id,        title,        color      },    },  },      _type == "timeline-1" => {    _type,    _key,    padding,    title,    description,    links[]{          _key,    ...,    "href": select(      isExternal => href,      @.internalLink->slug.current == "index" => "/",      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,      "/" + @.internalLink->slug.current    ),    },    columns[]{      _key,      title,      description,      image{          ...,  asset->{    _id,    url,    mimeType,    metadata {      lqip,      dimensions {        width,        height      }    }  }      },    },  },  },      meta{    title,    description,    noindex,    image{        ...,  asset->{    _id,    url,    mimeType,    metadata {      lqip,      dimensions {        width,        height      }    }  }    }  },  }
-export type PAGE_QUERYResult = {
-  blocks: Array<{
-    _type: "blog-1";
-    _key: string;
-    padding: SectionPadding | null;
-    gridColumns: "grid-cols-2" | "grid-cols-3" | null;
-    posts: Array<{
-      _id: string;
-      _createdAt: string;
-      title: string | null;
-      slug: Slug | null;
-      excerpt: string | null;
-      image: {
-        asset: {
+export type PAGE_QUERY_RESULT = {
+  blocks: Array<
+    | {
+        _type: "blog-1";
+        _key: string;
+        padding: SectionPadding | null;
+        gridColumns: "grid-cols-2" | "grid-cols-3" | null;
+        posts: Array<{
           _id: string;
-          url: string | null;
-          mimeType: string | null;
-          metadata: {
-            lqip: string | null;
-            dimensions: {
-              width: number | null;
-              height: number | null;
+          _createdAt: string;
+          title: string | null;
+          slug: Slug | null;
+          excerpt: string | null;
+          image: {
+            asset: {
+              _id: string;
+              url: string | null;
+              mimeType: string | null;
+              metadata: {
+                lqip: string | null;
+                dimensions: {
+                  width: number | null;
+                  height: number | null;
+                } | null;
+              } | null;
+            } | null;
+            media?: unknown; // Unable to locate the referenced type "media" in schema
+            hotspot?: SanityImageHotspot;
+            crop?: SanityImageCrop;
+            alt?: string;
+            _type: "image";
+          } | null;
+          categories: Array<{
+            _id: string;
+            title: string | null;
+          }> | null;
+          author: {
+            _id: string;
+            name: string | null;
+            image: {
+              asset: {
+                _id: string;
+                url: string | null;
+                mimeType: string | null;
+                metadata: {
+                  lqip: string | null;
+                  dimensions: {
+                    width: number | null;
+                    height: number | null;
+                  } | null;
+                } | null;
+              } | null;
+              media?: unknown; // Unable to locate the referenced type "media" in schema
+              hotspot?: SanityImageHotspot;
+              crop?: SanityImageCrop;
+              alt?: string;
+              _type: "image";
             } | null;
           } | null;
+        }> | null;
+      }
+    | {
+        _type: "compare-1";
+        _key: string;
+        padding: SectionPadding | null;
+        images: Array<{
+          asset: {
+            _id: string;
+            url: string | null;
+            mimeType: string | null;
+            metadata: {
+              lqip: string | null;
+              dimensions: {
+                width: number | null;
+                height: number | null;
+              } | null;
+            } | null;
+          } | null;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt?: string;
+          _type: "image";
+          _key: string;
+        }> | null;
+        columns: Array<{
+          _key: string;
+          label: string | null;
+          primary: string | null;
+          secondary: string | null;
+          hasIcon: boolean | null;
+        }> | null;
+      }
+    | {
+        _type: "faq-1";
+        _key: string;
+        padding: SectionPadding | null;
+        faqs: Array<{
+          _id: string;
+          title: string | null;
+          body: Array<
+            | {
+                title?: string;
+                description?: string;
+                _type: "alert";
+                _key: string;
+                markDefs: null;
+              }
+            | {
+                children?: Array<{
+                  marks?: Array<string>;
+                  text?: string;
+                  _type: "span";
+                  _key: string;
+                }>;
+                style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "normal";
+                listItem?: "bullet" | "number";
+                markDefs: Array<{
+                  isExternal?: boolean;
+                  internalLink?: PageReference | PostReference;
+                  href: string | "/" | null;
+                  target?: boolean;
+                  _type: "link";
+                  _key: string;
+                }> | null;
+                level?: number;
+                _type: "block";
+                _key: string;
+              }
+            | {
+                _key: string;
+                _type: "code";
+                language?: string;
+                filename?: string;
+                code?: string;
+                highlightedLines?: Array<number>;
+                markDefs: null;
+              }
+            | {
+                asset: {
+                  _id: string;
+                  url: string | null;
+                  mimeType: string | null;
+                  metadata: {
+                    lqip: string | null;
+                    dimensions: {
+                      width: number | null;
+                      height: number | null;
+                    } | null;
+                  } | null;
+                } | null;
+                media?: unknown;
+                hotspot?: SanityImageHotspot;
+                crop?: SanityImageCrop;
+                alt?: string;
+                _type: "image";
+                _key: string;
+                markDefs: null;
+              }
+            | {
+                videoId?: string;
+                _type: "youtube";
+                _key: string;
+                markDefs: null;
+              }
+          > | null;
+        }> | null;
+      }
+    | {
+        _type: "feature-1";
+        _key: string;
+        padding: SectionPadding | null;
+        columns: Array<
+          | {
+              _type: "feature-content";
+              _key: string;
+              padding: SectionPadding | null;
+              iconVariant:
+                | "arrow-down-to-line"
+                | "arrow-right"
+                | "arrow-up-down"
+                | "bell"
+                | "blocks"
+                | "building-2"
+                | "check-circle-2"
+                | "chevron-down"
+                | "chevron-left"
+                | "chevron-right"
+                | "chevron-up"
+                | "circle-dot"
+                | "cloud"
+                | "code"
+                | "compass"
+                | "cpu"
+                | "dribbble"
+                | "external-link"
+                | "git-branch"
+                | "github"
+                | "globe"
+                | "home"
+                | "infinity"
+                | "landmark"
+                | "layout-grid"
+                | "layout-list"
+                | "linkedin"
+                | "list"
+                | "locate-fixed"
+                | "lock"
+                | "messages-square"
+                | "move-right"
+                | "none"
+                | "play-circle"
+                | "play"
+                | "redo"
+                | "repeat"
+                | "rocket"
+                | "scaling"
+                | "scan"
+                | "sparkles"
+                | "star"
+                | "timer"
+                | "trophy"
+                | "twitter"
+                | "users"
+                | "wand-sparkles"
+                | "wrench"
+                | "x-circle"
+                | "zap"
+                | "zoom-in"
+                | null;
+              tag: FeatureContentTag | null;
+              title: string | null;
+              body: Array<
+                | {
+                    title?: string;
+                    description?: string;
+                    _type: "alert";
+                    _key: string;
+                    markDefs: null;
+                  }
+                | {
+                    children?: Array<{
+                      marks?: Array<string>;
+                      text?: string;
+                      _type: "span";
+                      _key: string;
+                    }>;
+                    style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "normal";
+                    listItem?: "bullet" | "number";
+                    markDefs: Array<{
+                      isExternal?: boolean;
+                      internalLink?: PageReference | PostReference;
+                      href: string | "/" | null;
+                      target?: boolean;
+                      _type: "link";
+                      _key: string;
+                    }> | null;
+                    level?: number;
+                    _type: "block";
+                    _key: string;
+                  }
+                | {
+                    _key: string;
+                    _type: "code";
+                    language?: string;
+                    filename?: string;
+                    code?: string;
+                    highlightedLines?: Array<number>;
+                    markDefs: null;
+                  }
+                | {
+                    asset: {
+                      _id: string;
+                      url: string | null;
+                      mimeType: string | null;
+                      metadata: {
+                        lqip: string | null;
+                        dimensions: {
+                          width: number | null;
+                          height: number | null;
+                        } | null;
+                      } | null;
+                    } | null;
+                    media?: unknown;
+                    hotspot?: SanityImageHotspot;
+                    crop?: SanityImageCrop;
+                    alt?: string;
+                    _type: "image";
+                    _key: string;
+                    markDefs: null;
+                  }
+                | {
+                    videoId?: string;
+                    _type: "youtube";
+                    _key: string;
+                    markDefs: null;
+                  }
+              > | null;
+              links: Array<{
+                _key: string;
+                _type: "link";
+                isExternal?: boolean;
+                internalLink?: PageReference | PostReference;
+                title?: string;
+                href: string | "/" | null;
+                target?: boolean;
+                buttonVariant?: ButtonVariant;
+              }> | null;
+            }
+          | {
+              _type: "feature-image";
+              _key: string;
+              image: {
+                asset: {
+                  _id: string;
+                  url: string | null;
+                  mimeType: string | null;
+                  metadata: {
+                    lqip: string | null;
+                    dimensions: {
+                      width: number | null;
+                      height: number | null;
+                    } | null;
+                  } | null;
+                } | null;
+                media?: unknown; // Unable to locate the referenced type "media" in schema
+                hotspot?: SanityImageHotspot;
+                crop?: SanityImageCrop;
+                alt?: string;
+                _type: "image";
+              } | null;
+            }
+        > | null;
+      }
+    | {
+        _type: "gallery-1";
+        _key: string;
+        padding: SectionPadding | null;
+        columns: Array<{
+          _key: string;
+          title: string | null;
+          image: {
+            asset: {
+              _id: string;
+              url: string | null;
+              mimeType: string | null;
+              metadata: {
+                lqip: string | null;
+                dimensions: {
+                  width: number | null;
+                  height: number | null;
+                } | null;
+              } | null;
+            } | null;
+            media?: unknown; // Unable to locate the referenced type "media" in schema
+            hotspot?: SanityImageHotspot;
+            crop?: SanityImageCrop;
+            alt?: string;
+            _type: "image";
+          } | null;
+          logo: {
+            asset: {
+              _id: string;
+              url: string | null;
+              mimeType: string | null;
+              metadata: {
+                lqip: string | null;
+                dimensions: {
+                  width: number | null;
+                  height: number | null;
+                } | null;
+              } | null;
+            } | null;
+            media?: unknown; // Unable to locate the referenced type "logo.media" in schema
+            hotspot?: SanityImageHotspot;
+            crop?: SanityImageCrop;
+            alt?: string;
+            _type: "image";
+          } | null;
+          link: {
+            _key: null;
+            _type: "link";
+            isExternal?: boolean;
+            internalLink?: PageReference | PostReference;
+            title?: string;
+            href: string | "/" | null;
+            target?: boolean;
+            buttonVariant?: ButtonVariant;
+          } | null;
+          categories: Array<{
+            _id: string;
+            title: string | null;
+            color:
+              | "amber"
+              | "amberLight"
+              | "blue"
+              | "blueLight"
+              | "cyan"
+              | "cyanLight"
+              | "green"
+              | "greenLight"
+              | "indigo"
+              | "indigoLight"
+              | "orange"
+              | "orangeLight"
+              | "purple"
+              | "purpleLight"
+              | "red"
+              | "redLight"
+              | null;
+          }> | null;
+        }> | null;
+      }
+    | {
+        _type: "hero-1";
+        _key: string;
+        backgroundImage: {
+          asset: {
+            _id: string;
+            url: string | null;
+            mimeType: string | null;
+            metadata: {
+              lqip: string | null;
+              dimensions: {
+                width: number | null;
+                height: number | null;
+              } | null;
+            } | null;
+          } | null;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt?: string;
+          _type: "image";
         } | null;
-        media?: unknown;
-        hotspot?: SanityImageHotspot;
-        crop?: SanityImageCrop;
-        alt?: string;
-        _type: "image";
-      } | null;
-      categories: Array<{
-        _id: string;
+        tagLine: string | null;
         title: string | null;
-      }> | null;
-      author: {
-        _id: string;
-        name: string | null;
+        body: Array<
+          | {
+              title?: string;
+              description?: string;
+              _type: "alert";
+              _key: string;
+              markDefs: null;
+            }
+          | {
+              children?: Array<{
+                marks?: Array<string>;
+                text?: string;
+                _type: "span";
+                _key: string;
+              }>;
+              style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "normal";
+              listItem?: "bullet" | "number";
+              markDefs: Array<{
+                isExternal?: boolean;
+                internalLink?: PageReference | PostReference;
+                href: string | "/" | null;
+                target?: boolean;
+                _type: "link";
+                _key: string;
+              }> | null;
+              level?: number;
+              _type: "block";
+              _key: string;
+            }
+          | {
+              _key: string;
+              _type: "code";
+              language?: string;
+              filename?: string;
+              code?: string;
+              highlightedLines?: Array<number>;
+              markDefs: null;
+            }
+          | {
+              asset: {
+                _id: string;
+                url: string | null;
+                mimeType: string | null;
+                metadata: {
+                  lqip: string | null;
+                  dimensions: {
+                    width: number | null;
+                    height: number | null;
+                  } | null;
+                } | null;
+              } | null;
+              media?: unknown;
+              hotspot?: SanityImageHotspot;
+              crop?: SanityImageCrop;
+              alt?: string;
+              _type: "image";
+              _key: string;
+              markDefs: null;
+            }
+          | {
+              videoId?: string;
+              _type: "youtube";
+              _key: string;
+              markDefs: null;
+            }
+        > | null;
         image: {
           asset: {
             _id: string;
@@ -1207,632 +1805,321 @@ export type PAGE_QUERYResult = {
           alt?: string;
           _type: "image";
         } | null;
-      } | null;
-    }> | null;
-  } | {
-    _type: "compare-1";
-    _key: string;
-    padding: SectionPadding | null;
-    images: Array<{
-      asset: {
-        _id: string;
-        url: string | null;
-        mimeType: string | null;
-        metadata: {
-          lqip: string | null;
-          dimensions: {
-            width: number | null;
-            height: number | null;
-          } | null;
-        } | null;
-      } | null;
-      media?: unknown;
-      hotspot?: SanityImageHotspot;
-      crop?: SanityImageCrop;
-      alt?: string;
-      _type: "image";
-      _key: string;
-    }> | null;
-    columns: Array<{
-      _key: string;
-      label: string | null;
-      primary: string | null;
-      secondary: string | null;
-      hasIcon: boolean | null;
-    }> | null;
-  } | {
-    _type: "faq-1";
-    _key: string;
-    padding: SectionPadding | null;
-    faqs: Array<{
-      _id: string;
-      title: string | null;
-      body: Array<{
-        title?: string;
-        description?: string;
-        _type: "alert";
-        _key: string;
-        markDefs: null;
-      } | {
-        children?: Array<{
-          marks?: Array<string>;
-          text?: string;
-          _type: "span";
+        links: Array<{
           _key: string;
-        }>;
-        style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "normal";
-        listItem?: "bullet" | "number";
-        markDefs: Array<{
+          _type: "link-icon";
+          iconVariant?:
+            | "arrow-down-to-line"
+            | "arrow-right"
+            | "arrow-up-down"
+            | "bell"
+            | "blocks"
+            | "building-2"
+            | "check-circle-2"
+            | "chevron-down"
+            | "chevron-left"
+            | "chevron-right"
+            | "chevron-up"
+            | "circle-dot"
+            | "cloud"
+            | "code"
+            | "compass"
+            | "cpu"
+            | "dribbble"
+            | "external-link"
+            | "git-branch"
+            | "github"
+            | "globe"
+            | "home"
+            | "infinity"
+            | "landmark"
+            | "layout-grid"
+            | "layout-list"
+            | "linkedin"
+            | "list"
+            | "locate-fixed"
+            | "lock"
+            | "messages-square"
+            | "move-right"
+            | "none"
+            | "play-circle"
+            | "play"
+            | "redo"
+            | "repeat"
+            | "rocket"
+            | "scaling"
+            | "scan"
+            | "sparkles"
+            | "star"
+            | "timer"
+            | "trophy"
+            | "twitter"
+            | "users"
+            | "wand-sparkles"
+            | "wrench"
+            | "x-circle"
+            | "zap"
+            | "zoom-in";
           isExternal?: boolean;
-          internalLink?: {
-            _ref: string;
-            _type: "reference";
-            _weak?: boolean;
-            [internalGroqTypeReferenceTo]?: "page";
-          } | {
-            _ref: string;
-            _type: "reference";
-            _weak?: boolean;
-            [internalGroqTypeReferenceTo]?: "post";
-          };
+          internalLink?: PageReference | PostReference;
+          title?: string;
+          description?: string;
           href: string | "/" | null;
           target?: boolean;
-          _type: "link";
-          _key: string;
+          buttonVariant?: ButtonVariant;
         }> | null;
-        level?: number;
-        _type: "block";
-        _key: string;
-      } | {
-        _key: string;
-        _type: "code";
-        language?: string;
-        filename?: string;
-        code?: string;
-        highlightedLines?: Array<number>;
-        markDefs: null;
-      } | {
-        asset: {
-          _id: string;
-          url: string | null;
-          mimeType: string | null;
-          metadata: {
-            lqip: string | null;
-            dimensions: {
-              width: number | null;
-              height: number | null;
+        techLogos: Array<{
+          _key: string;
+          title: string | null;
+          link: Link | null;
+          image: {
+            asset: {
+              _id: string;
+              url: string | null;
+              mimeType: string | null;
+              metadata: {
+                lqip: string | null;
+                dimensions: {
+                  width: number | null;
+                  height: number | null;
+                } | null;
+              } | null;
             } | null;
+            media?: unknown; // Unable to locate the referenced type "object.image.media" in schema
+            hotspot?: SanityImageHotspot;
+            crop?: SanityImageCrop;
+            alt?: string;
+            _type: "image";
           } | null;
-        } | null;
-        media?: unknown;
-        hotspot?: SanityImageHotspot;
-        crop?: SanityImageCrop;
-        alt?: string;
-        _type: "image";
-        _key: string;
-        markDefs: null;
-      } | {
-        videoId?: string;
-        _type: "youtube";
-        _key: string;
-        markDefs: null;
-      }> | null;
-    }> | null;
-  } | {
-    _type: "feature-1";
-    _key: string;
-    padding: SectionPadding | null;
-    columns: Array<{
-      _type: "feature-content";
-      _key: string;
-      padding: SectionPadding | null;
-      iconVariant: "arrow-down-to-line" | "arrow-right" | "arrow-up-down" | "bell" | "blocks" | "building-2" | "check-circle-2" | "chevron-down" | "chevron-left" | "chevron-right" | "chevron-up" | "circle-dot" | "cloud" | "code" | "compass" | "cpu" | "dribbble" | "external-link" | "git-branch" | "github" | "globe" | "home" | "infinity" | "landmark" | "layout-grid" | "layout-list" | "linkedin" | "list" | "locate-fixed" | "lock" | "messages-square" | "move-right" | "none" | "play-circle" | "play" | "redo" | "repeat" | "rocket" | "scaling" | "scan" | "sparkles" | "star" | "timer" | "trophy" | "twitter" | "users" | "wand-sparkles" | "wrench" | "x-circle" | "zap" | "zoom-in" | null;
-      tag: {
-        text?: string;
-        type?: "badge" | "title";
-      } | null;
-      title: string | null;
-      body: Array<{
-        title?: string;
-        description?: string;
-        _type: "alert";
-        _key: string;
-        markDefs: null;
-      } | {
-        children?: Array<{
-          marks?: Array<string>;
-          text?: string;
-          _type: "span";
-          _key: string;
-        }>;
-        style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "normal";
-        listItem?: "bullet" | "number";
-        markDefs: Array<{
-          isExternal?: boolean;
-          internalLink?: {
-            _ref: string;
-            _type: "reference";
-            _weak?: boolean;
-            [internalGroqTypeReferenceTo]?: "page";
-          } | {
-            _ref: string;
-            _type: "reference";
-            _weak?: boolean;
-            [internalGroqTypeReferenceTo]?: "post";
-          };
-          href: string | "/" | null;
-          target?: boolean;
-          _type: "link";
-          _key: string;
         }> | null;
-        level?: number;
-        _type: "block";
+      }
+    | {
+        _type: "logos-1";
         _key: string;
-      } | {
-        _key: string;
-        _type: "code";
-        language?: string;
-        filename?: string;
-        code?: string;
-        highlightedLines?: Array<number>;
-        markDefs: null;
-      } | {
-        asset: {
-          _id: string;
-          url: string | null;
-          mimeType: string | null;
-          metadata: {
-            lqip: string | null;
-            dimensions: {
-              width: number | null;
-              height: number | null;
-            } | null;
-          } | null;
-        } | null;
-        media?: unknown;
-        hotspot?: SanityImageHotspot;
-        crop?: SanityImageCrop;
-        alt?: string;
-        _type: "image";
-        _key: string;
-        markDefs: null;
-      } | {
-        videoId?: string;
-        _type: "youtube";
-        _key: string;
-        markDefs: null;
-      }> | null;
-      links: Array<{
-        _key: string;
-        _type: "link";
-        isExternal?: boolean;
-        internalLink?: {
-          _ref: string;
-          _type: "reference";
-          _weak?: boolean;
-          [internalGroqTypeReferenceTo]?: "page";
-        } | {
-          _ref: string;
-          _type: "reference";
-          _weak?: boolean;
-          [internalGroqTypeReferenceTo]?: "post";
-        };
-        title?: string;
-        href: string | "/" | null;
-        target?: boolean;
-        buttonVariant?: ButtonVariant;
-      }> | null;
-    } | {
-      _type: "feature-image";
-      _key: string;
-      image: {
-        asset: {
-          _id: string;
-          url: string | null;
-          mimeType: string | null;
-          metadata: {
-            lqip: string | null;
-            dimensions: {
-              width: number | null;
-              height: number | null;
-            } | null;
-          } | null;
-        } | null;
-        media?: unknown;
-        hotspot?: SanityImageHotspot;
-        crop?: SanityImageCrop;
-        alt?: string;
-        _type: "image";
-      } | null;
-    }> | null;
-  } | {
-    _type: "gallery-1";
-    _key: string;
-    padding: SectionPadding | null;
-    columns: Array<{
-      _key: string;
-      title: string | null;
-      image: {
-        asset: {
-          _id: string;
-          url: string | null;
-          mimeType: string | null;
-          metadata: {
-            lqip: string | null;
-            dimensions: {
-              width: number | null;
-              height: number | null;
-            } | null;
-          } | null;
-        } | null;
-        media?: unknown;
-        hotspot?: SanityImageHotspot;
-        crop?: SanityImageCrop;
-        alt?: string;
-        _type: "image";
-      } | null;
-      logo: {
-        asset: {
-          _id: string;
-          url: string | null;
-          mimeType: string | null;
-          metadata: {
-            lqip: string | null;
-            dimensions: {
-              width: number | null;
-              height: number | null;
-            } | null;
-          } | null;
-        } | null;
-        media?: unknown;
-        hotspot?: SanityImageHotspot;
-        crop?: SanityImageCrop;
-        alt?: string;
-        _type: "image";
-      } | null;
-      link: {
-        _key: null;
-        _type: "link";
-        isExternal?: boolean;
-        internalLink?: {
-          _ref: string;
-          _type: "reference";
-          _weak?: boolean;
-          [internalGroqTypeReferenceTo]?: "page";
-        } | {
-          _ref: string;
-          _type: "reference";
-          _weak?: boolean;
-          [internalGroqTypeReferenceTo]?: "post";
-        };
-        title?: string;
-        href: string | "/" | null;
-        target?: boolean;
-        buttonVariant?: ButtonVariant;
-      } | null;
-      categories: Array<{
-        _id: string;
+        padding: SectionPadding | null;
         title: string | null;
-        color: "amber" | "amberLight" | "blue" | "blueLight" | "cyan" | "cyanLight" | "green" | "greenLight" | "indigo" | "indigoLight" | "orange" | "orangeLight" | "purple" | "purpleLight" | "red" | "redLight" | null;
-      }> | null;
-    }> | null;
-  } | {
-    _type: "hero-1";
-    _key: string;
-    backgroundImage: {
-      asset: {
-        _id: string;
-        url: string | null;
-        mimeType: string | null;
-        metadata: {
-          lqip: string | null;
-          dimensions: {
-            width: number | null;
-            height: number | null;
-          } | null;
-        } | null;
-      } | null;
-      media?: unknown;
-      hotspot?: SanityImageHotspot;
-      crop?: SanityImageCrop;
-      alt?: string;
-      _type: "image";
-    } | null;
-    tagLine: string | null;
-    title: string | null;
-    body: Array<{
-      title?: string;
-      description?: string;
-      _type: "alert";
-      _key: string;
-      markDefs: null;
-    } | {
-      children?: Array<{
-        marks?: Array<string>;
-        text?: string;
-        _type: "span";
-        _key: string;
-      }>;
-      style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "normal";
-      listItem?: "bullet" | "number";
-      markDefs: Array<{
-        isExternal?: boolean;
-        internalLink?: {
-          _ref: string;
-          _type: "reference";
-          _weak?: boolean;
-          [internalGroqTypeReferenceTo]?: "page";
-        } | {
-          _ref: string;
-          _type: "reference";
-          _weak?: boolean;
-          [internalGroqTypeReferenceTo]?: "post";
-        };
-        href: string | "/" | null;
-        target?: boolean;
-        _type: "link";
-        _key: string;
-      }> | null;
-      level?: number;
-      _type: "block";
-      _key: string;
-    } | {
-      _key: string;
-      _type: "code";
-      language?: string;
-      filename?: string;
-      code?: string;
-      highlightedLines?: Array<number>;
-      markDefs: null;
-    } | {
-      asset: {
-        _id: string;
-        url: string | null;
-        mimeType: string | null;
-        metadata: {
-          lqip: string | null;
-          dimensions: {
-            width: number | null;
-            height: number | null;
-          } | null;
-        } | null;
-      } | null;
-      media?: unknown;
-      hotspot?: SanityImageHotspot;
-      crop?: SanityImageCrop;
-      alt?: string;
-      _type: "image";
-      _key: string;
-      markDefs: null;
-    } | {
-      videoId?: string;
-      _type: "youtube";
-      _key: string;
-      markDefs: null;
-    }> | null;
-    image: {
-      asset: {
-        _id: string;
-        url: string | null;
-        mimeType: string | null;
-        metadata: {
-          lqip: string | null;
-          dimensions: {
-            width: number | null;
-            height: number | null;
-          } | null;
-        } | null;
-      } | null;
-      media?: unknown;
-      hotspot?: SanityImageHotspot;
-      crop?: SanityImageCrop;
-      alt?: string;
-      _type: "image";
-    } | null;
-    links: Array<{
-      _key: string;
-      _type: "link-icon";
-      iconVariant?: "arrow-down-to-line" | "arrow-right" | "arrow-up-down" | "bell" | "blocks" | "building-2" | "check-circle-2" | "chevron-down" | "chevron-left" | "chevron-right" | "chevron-up" | "circle-dot" | "cloud" | "code" | "compass" | "cpu" | "dribbble" | "external-link" | "git-branch" | "github" | "globe" | "home" | "infinity" | "landmark" | "layout-grid" | "layout-list" | "linkedin" | "list" | "locate-fixed" | "lock" | "messages-square" | "move-right" | "none" | "play-circle" | "play" | "redo" | "repeat" | "rocket" | "scaling" | "scan" | "sparkles" | "star" | "timer" | "trophy" | "twitter" | "users" | "wand-sparkles" | "wrench" | "x-circle" | "zap" | "zoom-in";
-      isExternal?: boolean;
-      internalLink?: {
-        _ref: string;
-        _type: "reference";
-        _weak?: boolean;
-        [internalGroqTypeReferenceTo]?: "page";
-      } | {
-        _ref: string;
-        _type: "reference";
-        _weak?: boolean;
-        [internalGroqTypeReferenceTo]?: "post";
-      };
-      title?: string;
-      description?: string;
-      href: string | "/" | null;
-      target?: boolean;
-      buttonVariant?: ButtonVariant;
-    }> | null;
-    techLogos: Array<{
-      _key: string;
-      title: string | null;
-      link: Link | null;
-      image: {
-        asset: {
-          _id: string;
-          url: string | null;
-          mimeType: string | null;
-          metadata: {
-            lqip: string | null;
-            dimensions: {
-              width: number | null;
-              height: number | null;
+        images: Array<{
+          asset: {
+            _id: string;
+            url: string | null;
+            mimeType: string | null;
+            metadata: {
+              lqip: string | null;
+              dimensions: {
+                width: number | null;
+                height: number | null;
+              } | null;
             } | null;
           } | null;
-        } | null;
-        media?: unknown;
-        hotspot?: SanityImageHotspot;
-        crop?: SanityImageCrop;
-        alt?: string;
-        _type: "image";
-      } | null;
-    }> | null;
-  } | {
-    _type: "logos-1";
-    _key: string;
-    padding: SectionPadding | null;
-    title: string | null;
-    images: Array<{
-      asset: {
-        _id: string;
-        url: string | null;
-        mimeType: string | null;
-        metadata: {
-          lqip: string | null;
-          dimensions: {
-            width: number | null;
-            height: number | null;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt?: string;
+          _type: "image";
+          _key: string;
+        }> | null;
+      }
+    | {
+        _type: "pricing-1";
+        _key: string;
+        padding: SectionPadding | null;
+        columns: Array<{
+          _key: string;
+          featured: boolean | null;
+          title: string | null;
+          description: string | null;
+          price: {
+            value: number | null;
+            note: string | null;
           } | null;
-        } | null;
-      } | null;
-      media?: unknown;
-      hotspot?: SanityImageHotspot;
-      crop?: SanityImageCrop;
-      alt?: string;
-      _type: "image";
-      _key: string;
-    }> | null;
-  } | {
-    _type: "pricing-1";
-    _key: string;
-    padding: SectionPadding | null;
-    columns: Array<{
-      _key: string;
-      featured: boolean | null;
-      title: string | null;
-      description: string | null;
-      price: {
-        value: number | null;
-        note: string | null;
-      } | null;
-      link: {
-        _key: null;
-        _type: "link";
-        isExternal?: boolean;
-        internalLink?: {
-          _ref: string;
-          _type: "reference";
-          _weak?: boolean;
-          [internalGroqTypeReferenceTo]?: "page";
-        } | {
-          _ref: string;
-          _type: "reference";
-          _weak?: boolean;
-          [internalGroqTypeReferenceTo]?: "post";
-        };
-        title?: string;
-        href: string | "/" | null;
-        target?: boolean;
-        buttonVariant?: ButtonVariant;
-      } | null;
-      listTitle: string | null;
-      list: Array<string> | null;
-    }> | null;
-  } | {
-    _type: "section-header";
-    _key: string;
-    padding: SectionPadding | null;
-    sectionWidth: "default" | "narrow" | null;
-    stackAlign: "center" | "left" | null;
-    direction: "column" | "row" | null;
-    tag: {
-      text?: string;
-      type?: "badge" | "title";
-    } | null;
-    title: {
-      text?: string;
-      element?: "div" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p";
-      size?: "default" | "large" | "small";
-      weight?: "bold" | "medium" | "normal" | "semibold";
-    } | null;
-    description: string | null;
-    links: Array<{
-      _key: string;
-      _type: "link-icon";
-      iconVariant?: "arrow-down-to-line" | "arrow-right" | "arrow-up-down" | "bell" | "blocks" | "building-2" | "check-circle-2" | "chevron-down" | "chevron-left" | "chevron-right" | "chevron-up" | "circle-dot" | "cloud" | "code" | "compass" | "cpu" | "dribbble" | "external-link" | "git-branch" | "github" | "globe" | "home" | "infinity" | "landmark" | "layout-grid" | "layout-list" | "linkedin" | "list" | "locate-fixed" | "lock" | "messages-square" | "move-right" | "none" | "play-circle" | "play" | "redo" | "repeat" | "rocket" | "scaling" | "scan" | "sparkles" | "star" | "timer" | "trophy" | "twitter" | "users" | "wand-sparkles" | "wrench" | "x-circle" | "zap" | "zoom-in";
-      isExternal?: boolean;
-      internalLink?: {
-        _ref: string;
-        _type: "reference";
-        _weak?: boolean;
-        [internalGroqTypeReferenceTo]?: "page";
-      } | {
-        _ref: string;
-        _type: "reference";
-        _weak?: boolean;
-        [internalGroqTypeReferenceTo]?: "post";
-      };
-      title?: string;
-      description?: string;
-      href: string | "/" | null;
-      target?: boolean;
-      buttonVariant?: ButtonVariant;
-    }> | null;
-  } | {
-    _type: "team-1";
-    _key: string;
-    padding: SectionPadding | null;
-  } | {
-    _type: "timeline-1";
-    _key: string;
-    padding: SectionPadding | null;
-    title: string | null;
-    description: string | null;
-    links: Array<{
-      _key: string;
-      _type: "link-icon";
-      iconVariant?: "arrow-down-to-line" | "arrow-right" | "arrow-up-down" | "bell" | "blocks" | "building-2" | "check-circle-2" | "chevron-down" | "chevron-left" | "chevron-right" | "chevron-up" | "circle-dot" | "cloud" | "code" | "compass" | "cpu" | "dribbble" | "external-link" | "git-branch" | "github" | "globe" | "home" | "infinity" | "landmark" | "layout-grid" | "layout-list" | "linkedin" | "list" | "locate-fixed" | "lock" | "messages-square" | "move-right" | "none" | "play-circle" | "play" | "redo" | "repeat" | "rocket" | "scaling" | "scan" | "sparkles" | "star" | "timer" | "trophy" | "twitter" | "users" | "wand-sparkles" | "wrench" | "x-circle" | "zap" | "zoom-in";
-      isExternal?: boolean;
-      internalLink?: {
-        _ref: string;
-        _type: "reference";
-        _weak?: boolean;
-        [internalGroqTypeReferenceTo]?: "page";
-      } | {
-        _ref: string;
-        _type: "reference";
-        _weak?: boolean;
-        [internalGroqTypeReferenceTo]?: "post";
-      };
-      title?: string;
-      description?: string;
-      href: string | "/" | null;
-      target?: boolean;
-      buttonVariant?: ButtonVariant;
-    }> | null;
-    columns: Array<{
-      _key: string;
-      title: string | null;
-      description: string | null;
-      image: {
-        asset: {
-          _id: string;
-          url: string | null;
-          mimeType: string | null;
-          metadata: {
-            lqip: string | null;
-            dimensions: {
-              width: number | null;
-              height: number | null;
+          link: {
+            _key: null;
+            _type: "link";
+            isExternal?: boolean;
+            internalLink?: PageReference | PostReference;
+            title?: string;
+            href: string | "/" | null;
+            target?: boolean;
+            buttonVariant?: ButtonVariant;
+          } | null;
+          listTitle: string | null;
+          list: Array<string> | null;
+        }> | null;
+      }
+    | {
+        _type: "section-header";
+        _key: string;
+        padding: SectionPadding | null;
+        sectionWidth: "default" | "narrow" | null;
+        stackAlign: "center" | "left" | null;
+        direction: "column" | "row" | null;
+        tag: Tag | null;
+        title: Title | null;
+        description: string | null;
+        links: Array<{
+          _key: string;
+          _type: "link-icon";
+          iconVariant?:
+            | "arrow-down-to-line"
+            | "arrow-right"
+            | "arrow-up-down"
+            | "bell"
+            | "blocks"
+            | "building-2"
+            | "check-circle-2"
+            | "chevron-down"
+            | "chevron-left"
+            | "chevron-right"
+            | "chevron-up"
+            | "circle-dot"
+            | "cloud"
+            | "code"
+            | "compass"
+            | "cpu"
+            | "dribbble"
+            | "external-link"
+            | "git-branch"
+            | "github"
+            | "globe"
+            | "home"
+            | "infinity"
+            | "landmark"
+            | "layout-grid"
+            | "layout-list"
+            | "linkedin"
+            | "list"
+            | "locate-fixed"
+            | "lock"
+            | "messages-square"
+            | "move-right"
+            | "none"
+            | "play-circle"
+            | "play"
+            | "redo"
+            | "repeat"
+            | "rocket"
+            | "scaling"
+            | "scan"
+            | "sparkles"
+            | "star"
+            | "timer"
+            | "trophy"
+            | "twitter"
+            | "users"
+            | "wand-sparkles"
+            | "wrench"
+            | "x-circle"
+            | "zap"
+            | "zoom-in";
+          isExternal?: boolean;
+          internalLink?: PageReference | PostReference;
+          title?: string;
+          description?: string;
+          href: string | "/" | null;
+          target?: boolean;
+          buttonVariant?: ButtonVariant;
+        }> | null;
+      }
+    | {
+        _type: "team-1";
+        _key: string;
+        padding: SectionPadding | null;
+      }
+    | {
+        _type: "timeline-1";
+        _key: string;
+        padding: SectionPadding | null;
+        title: string | null;
+        description: string | null;
+        links: Array<{
+          _key: string;
+          _type: "link-icon";
+          iconVariant?:
+            | "arrow-down-to-line"
+            | "arrow-right"
+            | "arrow-up-down"
+            | "bell"
+            | "blocks"
+            | "building-2"
+            | "check-circle-2"
+            | "chevron-down"
+            | "chevron-left"
+            | "chevron-right"
+            | "chevron-up"
+            | "circle-dot"
+            | "cloud"
+            | "code"
+            | "compass"
+            | "cpu"
+            | "dribbble"
+            | "external-link"
+            | "git-branch"
+            | "github"
+            | "globe"
+            | "home"
+            | "infinity"
+            | "landmark"
+            | "layout-grid"
+            | "layout-list"
+            | "linkedin"
+            | "list"
+            | "locate-fixed"
+            | "lock"
+            | "messages-square"
+            | "move-right"
+            | "none"
+            | "play-circle"
+            | "play"
+            | "redo"
+            | "repeat"
+            | "rocket"
+            | "scaling"
+            | "scan"
+            | "sparkles"
+            | "star"
+            | "timer"
+            | "trophy"
+            | "twitter"
+            | "users"
+            | "wand-sparkles"
+            | "wrench"
+            | "x-circle"
+            | "zap"
+            | "zoom-in";
+          isExternal?: boolean;
+          internalLink?: PageReference | PostReference;
+          title?: string;
+          description?: string;
+          href: string | "/" | null;
+          target?: boolean;
+          buttonVariant?: ButtonVariant;
+        }> | null;
+        columns: Array<{
+          _key: string;
+          title: string | null;
+          description: string | null;
+          image: {
+            asset: {
+              _id: string;
+              url: string | null;
+              mimeType: string | null;
+              metadata: {
+                lqip: string | null;
+                dimensions: {
+                  width: number | null;
+                  height: number | null;
+                } | null;
+              } | null;
             } | null;
+            media?: unknown; // Unable to locate the referenced type "media" in schema
+            hotspot?: SanityImageHotspot;
+            crop?: SanityImageCrop;
+            alt?: string;
+            _type: "image";
           } | null;
-        } | null;
-        media?: unknown;
-        hotspot?: SanityImageHotspot;
-        crop?: SanityImageCrop;
-        alt?: string;
-        _type: "image";
-      } | null;
-    }> | null;
-  }> | null;
+        }> | null;
+      }
+  > | null;
   meta: {
     title: string | null;
     description: string | null;
@@ -1850,23 +2137,25 @@ export type PAGE_QUERYResult = {
           } | null;
         } | null;
       } | null;
-      media?: unknown;
+      media?: unknown; // Unable to locate the referenced type "meta.image.media" in schema
       hotspot?: SanityImageHotspot;
       crop?: SanityImageCrop;
       _type: "image";
     } | null;
   } | null;
 } | null;
+
+// Source: ../frontend/sanity/queries/page.ts
 // Variable: PAGES_SLUGS_QUERY
 // Query: *[_type == "page" && defined(slug)]{slug}
-export type PAGES_SLUGS_QUERYResult = Array<{
-  slug: Slug | null;
+export type PAGES_SLUGS_QUERY_RESULT = Array<{
+  slug: Slug;
 }>;
 
 // Source: ../frontend/sanity/queries/post.ts
 // Variable: POST_QUERY
 // Query: *[_type == "post" && slug.current == $slug][0]{    title,    slug,    image{        ...,  asset->{    _id,    url,    mimeType,    metadata {      lqip,      dimensions {        width,        height      }    }  }    },    body[]{        ...,  markDefs[]{    ...,    _type == "link" => {          _key,    ...,    "href": select(      isExternal => href,      @.internalLink->slug.current == "index" => "/",      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,      "/" + @.internalLink->slug.current    )    }  },  _type == "image" => {      ...,  asset->{    _id,    url,    mimeType,    metadata {      lqip,      dimensions {        width,        height      }    }  }  }    },    author->{      name,      image {          ...,  asset->{    _id,    url,    mimeType,    metadata {      lqip,      dimensions {        width,        height      }    }  }      }    },    _createdAt,    _updatedAt,      meta{    title,    description,    noindex,    image{        ...,  asset->{    _id,    url,    mimeType,    metadata {      lqip,      dimensions {        width,        height      }    }  }    }  },    "estimatedReadingTime": round(length(pt::text(body)) / 5 / 180 ),}
-export type POST_QUERYResult = {
+export type POST_QUERY_RESULT = {
   title: string | null;
   slug: Slug | null;
   image: {
@@ -1882,82 +2171,78 @@ export type POST_QUERYResult = {
         } | null;
       } | null;
     } | null;
-    media?: unknown;
+    media?: unknown; // Unable to locate the referenced type "media" in schema
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
     alt?: string;
     _type: "image";
   } | null;
-  body: Array<{
-    title?: string;
-    description?: string;
-    _type: "alert";
-    _key: string;
-    markDefs: null;
-  } | {
-    children?: Array<{
-      marks?: Array<string>;
-      text?: string;
-      _type: "span";
-      _key: string;
-    }>;
-    style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "normal";
-    listItem?: "bullet" | "number";
-    markDefs: Array<{
-      isExternal?: boolean;
-      internalLink?: {
-        _ref: string;
-        _type: "reference";
-        _weak?: boolean;
-        [internalGroqTypeReferenceTo]?: "page";
-      } | {
-        _ref: string;
-        _type: "reference";
-        _weak?: boolean;
-        [internalGroqTypeReferenceTo]?: "post";
-      };
-      href: string | "/" | null;
-      target?: boolean;
-      _type: "link";
-      _key: string;
-    }> | null;
-    level?: number;
-    _type: "block";
-    _key: string;
-  } | {
-    _key: string;
-    _type: "code";
-    language?: string;
-    filename?: string;
-    code?: string;
-    highlightedLines?: Array<number>;
-    markDefs: null;
-  } | {
-    asset: {
-      _id: string;
-      url: string | null;
-      mimeType: string | null;
-      metadata: {
-        lqip: string | null;
-        dimensions: {
-          width: number | null;
-          height: number | null;
+  body: Array<
+    | {
+        title?: string;
+        description?: string;
+        _type: "alert";
+        _key: string;
+        markDefs: null;
+      }
+    | {
+        children?: Array<{
+          marks?: Array<string>;
+          text?: string;
+          _type: "span";
+          _key: string;
+        }>;
+        style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "normal";
+        listItem?: "bullet" | "number";
+        markDefs: Array<{
+          isExternal?: boolean;
+          internalLink?: PageReference | PostReference;
+          href: string | "/" | null;
+          target?: boolean;
+          _type: "link";
+          _key: string;
+        }> | null;
+        level?: number;
+        _type: "block";
+        _key: string;
+      }
+    | {
+        _key: string;
+        _type: "code";
+        language?: string;
+        filename?: string;
+        code?: string;
+        highlightedLines?: Array<number>;
+        markDefs: null;
+      }
+    | {
+        asset: {
+          _id: string;
+          url: string | null;
+          mimeType: string | null;
+          metadata: {
+            lqip: string | null;
+            dimensions: {
+              width: number | null;
+              height: number | null;
+            } | null;
+          } | null;
         } | null;
-      } | null;
-    } | null;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    alt?: string;
-    _type: "image";
-    _key: string;
-    markDefs: null;
-  } | {
-    videoId?: string;
-    _type: "youtube";
-    _key: string;
-    markDefs: null;
-  }> | null;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        alt?: string;
+        _type: "image";
+        _key: string;
+        markDefs: null;
+      }
+    | {
+        videoId?: string;
+        _type: "youtube";
+        _key: string;
+        markDefs: null;
+      }
+  > | null;
   author: {
     name: string | null;
     image: {
@@ -1973,7 +2258,7 @@ export type POST_QUERYResult = {
           } | null;
         } | null;
       } | null;
-      media?: unknown;
+      media?: unknown; // Unable to locate the referenced type "media" in schema
       hotspot?: SanityImageHotspot;
       crop?: SanityImageCrop;
       alt?: string;
@@ -1999,7 +2284,7 @@ export type POST_QUERYResult = {
           } | null;
         } | null;
       } | null;
-      media?: unknown;
+      media?: unknown; // Unable to locate the referenced type "meta.image.media" in schema
       hotspot?: SanityImageHotspot;
       crop?: SanityImageCrop;
       _type: "image";
@@ -2007,13 +2292,15 @@ export type POST_QUERYResult = {
   } | null;
   estimatedReadingTime: number;
 } | null;
+
+// Source: ../frontend/sanity/queries/post.ts
 // Variable: POSTS_QUERY
 // Query: *[_type == "post" && defined(slug)] | order(_createdAt desc)[$offset...$end]{    _id,    _createdAt,    title,    slug,    excerpt,    author->{      name,      title,      image {          ...,  asset->{    _id,    url,    mimeType,    metadata {      lqip,      dimensions {        width,        height      }    }  }      }    },    image{        ...,  asset->{    _id,    url,    mimeType,    metadata {      lqip,      dimensions {        width,        height      }    }  }    },    categories[]->{      _id,      title,    },}
-export type POSTS_QUERYResult = Array<{
+export type POSTS_QUERY_RESULT = Array<{
   _id: string;
   _createdAt: string;
   title: string | null;
-  slug: Slug | null;
+  slug: Slug;
   excerpt: string | null;
   author: {
     name: string | null;
@@ -2031,7 +2318,7 @@ export type POSTS_QUERYResult = Array<{
           } | null;
         } | null;
       } | null;
-      media?: unknown;
+      media?: unknown; // Unable to locate the referenced type "media" in schema
       hotspot?: SanityImageHotspot;
       crop?: SanityImageCrop;
       alt?: string;
@@ -2051,7 +2338,7 @@ export type POSTS_QUERYResult = Array<{
         } | null;
       } | null;
     } | null;
-    media?: unknown;
+    media?: unknown; // Unable to locate the referenced type "media" in schema
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
     alt?: string;
@@ -2062,17 +2349,23 @@ export type POSTS_QUERYResult = Array<{
     title: string | null;
   }> | null;
 }>;
+
+// Source: ../frontend/sanity/queries/post.ts
 // Variable: POSTS_SLUGS_QUERY
 // Query: *[_type == "post" && defined(slug)]{slug}
-export type POSTS_SLUGS_QUERYResult = Array<{
-  slug: Slug | null;
+export type POSTS_SLUGS_QUERY_RESULT = Array<{
+  slug: Slug;
 }>;
+
+// Source: ../frontend/sanity/queries/post.ts
 // Variable: POSTS_COUNT_QUERY
 // Query: count(*[_type == "post"])
-export type POSTS_COUNT_QUERYResult = number;
+export type POSTS_COUNT_QUERY_RESULT = number;
+
+// Source: ../frontend/sanity/queries/post.ts
 // Variable: POST_INDEX_QUERY
 // Query: *[_type == "post-index"][0]{  title,  sectionHeader{      _type == "section-header" => {    _type,    _key,    padding,    sectionWidth,    stackAlign,    direction,    tag,    title,    description,    links[]{          _key,    ...,    "href": select(      isExternal => href,      @.internalLink->slug.current == "index" => "/",      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,      "/" + @.internalLink->slug.current    )    },  }  },  layoutVariant,    meta{    title,    description,    noindex,    image{        ...,  asset->{    _id,    url,    mimeType,    metadata {      lqip,      dimensions {        width,        height      }    }  }    }  },}
-export type POST_INDEX_QUERYResult = {
+export type POST_INDEX_QUERY_RESULT = {
   title: string | null;
   sectionHeader: {
     _type: "section-header";
@@ -2081,33 +2374,66 @@ export type POST_INDEX_QUERYResult = {
     sectionWidth: "default" | "narrow" | null;
     stackAlign: "center" | "left" | null;
     direction: "column" | "row" | null;
-    tag: {
-      text?: string;
-      type?: "badge" | "title";
-    } | null;
-    title: {
-      text?: string;
-      element?: "div" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p";
-      size?: "default" | "large" | "small";
-      weight?: "bold" | "medium" | "normal" | "semibold";
-    } | null;
+    tag: Tag | null;
+    title: Title | null;
     description: string | null;
     links: Array<{
       _key: string;
       _type: "link-icon";
-      iconVariant?: "arrow-down-to-line" | "arrow-right" | "arrow-up-down" | "bell" | "blocks" | "building-2" | "check-circle-2" | "chevron-down" | "chevron-left" | "chevron-right" | "chevron-up" | "circle-dot" | "cloud" | "code" | "compass" | "cpu" | "dribbble" | "external-link" | "git-branch" | "github" | "globe" | "home" | "infinity" | "landmark" | "layout-grid" | "layout-list" | "linkedin" | "list" | "locate-fixed" | "lock" | "messages-square" | "move-right" | "none" | "play-circle" | "play" | "redo" | "repeat" | "rocket" | "scaling" | "scan" | "sparkles" | "star" | "timer" | "trophy" | "twitter" | "users" | "wand-sparkles" | "wrench" | "x-circle" | "zap" | "zoom-in";
+      iconVariant?:
+        | "arrow-down-to-line"
+        | "arrow-right"
+        | "arrow-up-down"
+        | "bell"
+        | "blocks"
+        | "building-2"
+        | "check-circle-2"
+        | "chevron-down"
+        | "chevron-left"
+        | "chevron-right"
+        | "chevron-up"
+        | "circle-dot"
+        | "cloud"
+        | "code"
+        | "compass"
+        | "cpu"
+        | "dribbble"
+        | "external-link"
+        | "git-branch"
+        | "github"
+        | "globe"
+        | "home"
+        | "infinity"
+        | "landmark"
+        | "layout-grid"
+        | "layout-list"
+        | "linkedin"
+        | "list"
+        | "locate-fixed"
+        | "lock"
+        | "messages-square"
+        | "move-right"
+        | "none"
+        | "play-circle"
+        | "play"
+        | "redo"
+        | "repeat"
+        | "rocket"
+        | "scaling"
+        | "scan"
+        | "sparkles"
+        | "star"
+        | "timer"
+        | "trophy"
+        | "twitter"
+        | "users"
+        | "wand-sparkles"
+        | "wrench"
+        | "x-circle"
+        | "zap"
+        | "zoom-in";
       isExternal?: boolean;
-      internalLink?: {
-        _ref: string;
-        _type: "reference";
-        _weak?: boolean;
-        [internalGroqTypeReferenceTo]?: "page";
-      } | {
-        _ref: string;
-        _type: "reference";
-        _weak?: boolean;
-        [internalGroqTypeReferenceTo]?: "post";
-      };
+      internalLink?: PageReference | PostReference;
       title?: string;
       description?: string;
       href: string | "/" | null;
@@ -2133,7 +2459,7 @@ export type POST_INDEX_QUERYResult = {
           } | null;
         } | null;
       } | null;
-      media?: unknown;
+      media?: unknown; // Unable to locate the referenced type "meta.image.media" in schema
       hotspot?: SanityImageHotspot;
       crop?: SanityImageCrop;
       _type: "image";
@@ -2144,7 +2470,7 @@ export type POST_INDEX_QUERYResult = {
 // Source: ../frontend/sanity/queries/settings.ts
 // Variable: SETTINGS_QUERY
 // Query: *[_type == "settings"][0]{  _type,  siteName,  logo{      ...,  asset->{    _id,    url,    mimeType,    metadata {      lqip,      dimensions {        width,        height      }    }  }  },  description,  copyright}
-export type SETTINGS_QUERYResult = {
+export type SETTINGS_QUERY_RESULT = {
   _type: "settings";
   siteName: string | null;
   logo: {
@@ -2175,12 +2501,12 @@ export type SETTINGS_QUERYResult = {
 // Source: ../frontend/sanity/queries/team.ts
 // Variable: TEAM_QUERY
 // Query: *[_type == "team" && defined(slug)] | order(orderRank) {    _id,    name,    title,    description,    slug,    image{        ...,  asset->{    _id,    url,    mimeType,    metadata {      lqip,      dimensions {        width,        height      }    }  }    },    links[]{          _key,    ...,    "href": select(      isExternal => href,      @.internalLink->slug.current == "index" => "/",      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,      "/" + @.internalLink->slug.current    )    },}
-export type TEAM_QUERYResult = Array<{
+export type TEAM_QUERY_RESULT = Array<{
   _id: string;
   name: string | null;
   title: string | null;
   description: string | null;
-  slug: Slug | null;
+  slug: Slug;
   image: {
     asset: {
       _id: string;
@@ -2194,7 +2520,7 @@ export type TEAM_QUERYResult = Array<{
         } | null;
       } | null;
     } | null;
-    media?: unknown;
+    media?: unknown; // Unable to locate the referenced type "media" in schema
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
     alt?: string;
@@ -2203,19 +2529,60 @@ export type TEAM_QUERYResult = Array<{
   links: Array<{
     _key: string;
     _type: "link-icon";
-    iconVariant?: "arrow-down-to-line" | "arrow-right" | "arrow-up-down" | "bell" | "blocks" | "building-2" | "check-circle-2" | "chevron-down" | "chevron-left" | "chevron-right" | "chevron-up" | "circle-dot" | "cloud" | "code" | "compass" | "cpu" | "dribbble" | "external-link" | "git-branch" | "github" | "globe" | "home" | "infinity" | "landmark" | "layout-grid" | "layout-list" | "linkedin" | "list" | "locate-fixed" | "lock" | "messages-square" | "move-right" | "none" | "play-circle" | "play" | "redo" | "repeat" | "rocket" | "scaling" | "scan" | "sparkles" | "star" | "timer" | "trophy" | "twitter" | "users" | "wand-sparkles" | "wrench" | "x-circle" | "zap" | "zoom-in";
+    iconVariant?:
+      | "arrow-down-to-line"
+      | "arrow-right"
+      | "arrow-up-down"
+      | "bell"
+      | "blocks"
+      | "building-2"
+      | "check-circle-2"
+      | "chevron-down"
+      | "chevron-left"
+      | "chevron-right"
+      | "chevron-up"
+      | "circle-dot"
+      | "cloud"
+      | "code"
+      | "compass"
+      | "cpu"
+      | "dribbble"
+      | "external-link"
+      | "git-branch"
+      | "github"
+      | "globe"
+      | "home"
+      | "infinity"
+      | "landmark"
+      | "layout-grid"
+      | "layout-list"
+      | "linkedin"
+      | "list"
+      | "locate-fixed"
+      | "lock"
+      | "messages-square"
+      | "move-right"
+      | "none"
+      | "play-circle"
+      | "play"
+      | "redo"
+      | "repeat"
+      | "rocket"
+      | "scaling"
+      | "scan"
+      | "sparkles"
+      | "star"
+      | "timer"
+      | "trophy"
+      | "twitter"
+      | "users"
+      | "wand-sparkles"
+      | "wrench"
+      | "x-circle"
+      | "zap"
+      | "zoom-in";
     isExternal?: boolean;
-    internalLink?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "page";
-    } | {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "post";
-    };
+    internalLink?: PageReference | PostReference;
     title?: string;
     description?: string;
     href: string | "/" | null;
@@ -2228,18 +2595,18 @@ export type TEAM_QUERYResult = Array<{
 import "@sanity/client";
 declare module "@sanity/client" {
   interface SanityQueries {
-    "\n  *[_type == \"banner\"]{\n    _type,\n    _key,\n    title,\n    description,\n    link{\n      \n    _key,\n    ...,\n    \"href\": select(\n      isExternal => href,\n      @.internalLink->slug.current == \"index\" => \"/\",\n      @.internalLink->_type == \"post\" => \"/blog/\" + @.internalLink->slug.current,\n      \"/\" + @.internalLink->slug.current\n    )\n,\n    }\n  }\n": BANNER_QUERYResult;
-    "*[_type == \"contact\"][0]{\n  tagline,\n  title,\n  description,\n  contactMethods[]{\n    icon,\n    title,\n    description,\n    link {\n      \n    _key,\n    ...,\n    \"href\": select(\n      isExternal => href,\n      @.internalLink->slug.current == \"index\" => \"/\",\n      @.internalLink->_type == \"post\" => \"/blog/\" + @.internalLink->slug.current,\n      \"/\" + @.internalLink->slug.current\n    )\n\n    }\n  },\n  \n  meta{\n    title,\n    description,\n    noindex,\n    image{\n      \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n    }\n  }\n,\n}": CONTACT_QUERYResult;
-    "\n  *[_type == \"footer\"][0]{\n    _type,\n    links[]{\n      \n    _key,\n    ...,\n    \"href\": select(\n      isExternal => href,\n      @.internalLink->slug.current == \"index\" => \"/\",\n      @.internalLink->_type == \"post\" => \"/blog/\" + @.internalLink->slug.current,\n      \"/\" + @.internalLink->slug.current\n    )\n,\n      _type == \"link-group\" => {\n        links[]{\n          \n    _key,\n    ...,\n    \"href\": select(\n      isExternal => href,\n      @.internalLink->slug.current == \"index\" => \"/\",\n      @.internalLink->_type == \"post\" => \"/blog/\" + @.internalLink->slug.current,\n      \"/\" + @.internalLink->slug.current\n    )\n\n        }\n      }\n    },\n    bottomLinks[]{\n      \n    _key,\n    ...,\n    \"href\": select(\n      isExternal => href,\n      @.internalLink->slug.current == \"index\" => \"/\",\n      @.internalLink->_type == \"post\" => \"/blog/\" + @.internalLink->slug.current,\n      \"/\" + @.internalLink->slug.current\n    )\n\n    },\n  }\n": FOOTER_QUERYResult;
-    "\n  *[_type == \"header\"][0]{\n    _type,\n    links[]{\n      \n    _key,\n    ...,\n    \"href\": select(\n      isExternal => href,\n      @.internalLink->slug.current == \"index\" => \"/\",\n      @.internalLink->_type == \"post\" => \"/blog/\" + @.internalLink->slug.current,\n      \"/\" + @.internalLink->slug.current\n    )\n,\n      _type == \"link-group\" => {\n        links[]{\n          \n    _key,\n    ...,\n    \"href\": select(\n      isExternal => href,\n      @.internalLink->slug.current == \"index\" => \"/\",\n      @.internalLink->_type == \"post\" => \"/blog/\" + @.internalLink->slug.current,\n      \"/\" + @.internalLink->slug.current\n    )\n\n        }\n      }\n    },\n    ctaLinks[]{\n      \n    _key,\n    ...,\n    \"href\": select(\n      isExternal => href,\n      @.internalLink->slug.current == \"index\" => \"/\",\n      @.internalLink->_type == \"post\" => \"/blog/\" + @.internalLink->slug.current,\n      \"/\" + @.internalLink->slug.current\n    )\n\n    },\n  }\n": HEADER_QUERYResult;
-    "\n  *[_type == \"page\" && slug.current == $slug][0]{\n    \n  blocks[]{\n    \n  _type == \"section-header\" => {\n    _type,\n    _key,\n    padding,\n    sectionWidth,\n    stackAlign,\n    direction,\n    tag,\n    title,\n    description,\n    links[]{\n      \n    _key,\n    ...,\n    \"href\": select(\n      isExternal => href,\n      @.internalLink->slug.current == \"index\" => \"/\",\n      @.internalLink->_type == \"post\" => \"/blog/\" + @.internalLink->slug.current,\n      \"/\" + @.internalLink->slug.current\n    )\n\n    },\n  }\n,\n    \n  _type == \"hero-1\" => {\n    _type,\n    _key,\n    backgroundImage{\n      \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n    },\n    tagLine,\n    title,\n    body[]{\n      \n  ...,\n  markDefs[]{\n    ...,\n    _type == \"link\" => {\n      \n    _key,\n    ...,\n    \"href\": select(\n      isExternal => href,\n      @.internalLink->slug.current == \"index\" => \"/\",\n      @.internalLink->_type == \"post\" => \"/blog/\" + @.internalLink->slug.current,\n      \"/\" + @.internalLink->slug.current\n    )\n\n    }\n  },\n  _type == \"image\" => {\n    \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n  }\n\n    },\n    image{\n      \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n    },\n    links[]{\n      \n    _key,\n    ...,\n    \"href\": select(\n      isExternal => href,\n      @.internalLink->slug.current == \"index\" => \"/\",\n      @.internalLink->_type == \"post\" => \"/blog/\" + @.internalLink->slug.current,\n      \"/\" + @.internalLink->slug.current\n    )\n\n    },\n    techLogos[]{\n      _key,\n      title,\n      link,\n      image{\n        \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n      }\n    }\n  }\n,\n    \n  _type == \"faq-1\" => {\n    _type,\n    _key,\n    padding,\n    faqs[]->{\n      _id,\n      title,\n      body[]{\n        \n  ...,\n  markDefs[]{\n    ...,\n    _type == \"link\" => {\n      \n    _key,\n    ...,\n    \"href\": select(\n      isExternal => href,\n      @.internalLink->slug.current == \"index\" => \"/\",\n      @.internalLink->_type == \"post\" => \"/blog/\" + @.internalLink->slug.current,\n      \"/\" + @.internalLink->slug.current\n    )\n\n    }\n  },\n  _type == \"image\" => {\n    \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n  }\n\n      },\n    },\n  }\n,\n    \n  _type == \"logos-1\" => {\n    _type,\n    _key,\n    padding,\n    title,\n    images[]{\n      \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n    },\n  }\n,\n    \n  _type == \"feature-1\" => {\n    _type,\n    _key,\n    padding,\n    columns[]{\n      \n  _type == \"feature-content\" => {\n    _type,\n    _key,\n    padding,\n    iconVariant,\n    tag,\n    title,\n    body[]{\n      \n  ...,\n  markDefs[]{\n    ...,\n    _type == \"link\" => {\n      \n    _key,\n    ...,\n    \"href\": select(\n      isExternal => href,\n      @.internalLink->slug.current == \"index\" => \"/\",\n      @.internalLink->_type == \"post\" => \"/blog/\" + @.internalLink->slug.current,\n      \"/\" + @.internalLink->slug.current\n    )\n\n    }\n  },\n  _type == \"image\" => {\n    \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n  }\n\n    },\n    links[]{\n      \n    _key,\n    ...,\n    \"href\": select(\n      isExternal => href,\n      @.internalLink->slug.current == \"index\" => \"/\",\n      @.internalLink->_type == \"post\" => \"/blog/\" + @.internalLink->slug.current,\n      \"/\" + @.internalLink->slug.current\n    )\n\n    },\n  }\n,\n      \n  _type == \"feature-image\" => {\n    _type,\n    _key,\n    image{\n      \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n    },\n  }\n,\n    },\n  }\n,\n    \n  _type == \"blog-1\" => {\n    _type,\n    _key,\n    padding,\n    gridColumns,\n    posts[]->{\n      _id,\n      _createdAt,\n      title,\n      slug,\n      excerpt,\n      image{\n        \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n      },\n      categories[]->{\n        _id,\n        title,\n      },\n      author->{\n        _id,\n        name,\n        image{\n          \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n        }\n      }\n    },\n  }\n,\n    \n  _type == \"pricing-1\" => {\n    _type,\n    _key,\n    padding,\n    columns[]{\n      _key,\n      featured,\n      title,\n      description,\n      price{\n        value,\n        note,\n      },\n      link{\n        \n    _key,\n    ...,\n    \"href\": select(\n      isExternal => href,\n      @.internalLink->slug.current == \"index\" => \"/\",\n      @.internalLink->_type == \"post\" => \"/blog/\" + @.internalLink->slug.current,\n      \"/\" + @.internalLink->slug.current\n    )\n,\n      },\n      listTitle,\n      list,\n    },\n  }\n,\n    \n  _type == \"team-1\" => {\n    _type,\n    _key,\n    padding\n  }\n,\n    \n  _type == \"compare-1\" => {\n    _type,\n    _key,\n    padding,\n    images[]{\n      \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n    },\n    columns[]{\n      _key,\n      label,\n      primary,\n      secondary,\n      hasIcon,\n    },\n  }\n,\n    \n  _type == \"gallery-1\" => {\n    _type,\n    _key,\n    padding,\n    columns[]{\n      _key,\n      title,\n      image{\n        \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n      },\n      logo{\n        \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n      },\n      link{\n        \n    _key,\n    ...,\n    \"href\": select(\n      isExternal => href,\n      @.internalLink->slug.current == \"index\" => \"/\",\n      @.internalLink->_type == \"post\" => \"/blog/\" + @.internalLink->slug.current,\n      \"/\" + @.internalLink->slug.current\n    )\n,\n      },\n      categories[]->{\n        _id,\n        title,\n        color\n      },\n    },\n  }\n,\n    \n  _type == \"timeline-1\" => {\n    _type,\n    _key,\n    padding,\n    title,\n    description,\n    links[]{\n      \n    _key,\n    ...,\n    \"href\": select(\n      isExternal => href,\n      @.internalLink->slug.current == \"index\" => \"/\",\n      @.internalLink->_type == \"post\" => \"/blog/\" + @.internalLink->slug.current,\n      \"/\" + @.internalLink->slug.current\n    )\n,\n    },\n    columns[]{\n      _key,\n      title,\n      description,\n      image{\n        \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n      },\n    },\n  }\n,\n  }\n,\n    \n  meta{\n    title,\n    description,\n    noindex,\n    image{\n      \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n    }\n  }\n,\n  }\n": PAGE_QUERYResult;
-    "*[_type == \"page\" && defined(slug)]{slug}": PAGES_SLUGS_QUERYResult;
-    "*[_type == \"post\" && slug.current == $slug][0]{\n    title,\n    slug,\n    image{\n      \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n    },\n    body[]{\n      \n  ...,\n  markDefs[]{\n    ...,\n    _type == \"link\" => {\n      \n    _key,\n    ...,\n    \"href\": select(\n      isExternal => href,\n      @.internalLink->slug.current == \"index\" => \"/\",\n      @.internalLink->_type == \"post\" => \"/blog/\" + @.internalLink->slug.current,\n      \"/\" + @.internalLink->slug.current\n    )\n\n    }\n  },\n  _type == \"image\" => {\n    \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n  }\n\n    },\n    author->{\n      name,\n      image {\n        \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n      }\n    },\n    _createdAt,\n    _updatedAt,\n    \n  meta{\n    title,\n    description,\n    noindex,\n    image{\n      \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n    }\n  }\n,\n    \"estimatedReadingTime\": round(length(pt::text(body)) / 5 / 180 ),\n}": POST_QUERYResult;
-    "*[_type == \"post\" && defined(slug)] | order(_createdAt desc)[$offset...$end]{\n    _id,\n    _createdAt,\n    title,\n    slug,\n    excerpt,\n    author->{\n      name,\n      title,\n      image {\n        \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n      }\n    },\n    image{\n      \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n    },\n    categories[]->{\n      _id,\n      title,\n    },\n}": POSTS_QUERYResult;
-    "*[_type == \"post\" && defined(slug)]{slug}": POSTS_SLUGS_QUERYResult;
-    "count(*[_type == \"post\"])": POSTS_COUNT_QUERYResult;
-    "*[_type == \"post-index\"][0]{\n  title,\n  sectionHeader{\n    \n  _type == \"section-header\" => {\n    _type,\n    _key,\n    padding,\n    sectionWidth,\n    stackAlign,\n    direction,\n    tag,\n    title,\n    description,\n    links[]{\n      \n    _key,\n    ...,\n    \"href\": select(\n      isExternal => href,\n      @.internalLink->slug.current == \"index\" => \"/\",\n      @.internalLink->_type == \"post\" => \"/blog/\" + @.internalLink->slug.current,\n      \"/\" + @.internalLink->slug.current\n    )\n\n    },\n  }\n\n  },\n  layoutVariant,\n  \n  meta{\n    title,\n    description,\n    noindex,\n    image{\n      \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n    }\n  }\n,\n}": POST_INDEX_QUERYResult;
-    "*[_type == \"settings\"][0]{\n  _type,\n  siteName,\n  logo{\n    \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n  },\n  description,\n  copyright\n}": SETTINGS_QUERYResult;
-    "*[_type == \"team\" && defined(slug)] | order(orderRank) {\n    _id,\n    name,\n    title,\n    description,\n    slug,\n    image{\n      \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n    },\n    links[]{\n      \n    _key,\n    ...,\n    \"href\": select(\n      isExternal => href,\n      @.internalLink->slug.current == \"index\" => \"/\",\n      @.internalLink->_type == \"post\" => \"/blog/\" + @.internalLink->slug.current,\n      \"/\" + @.internalLink->slug.current\n    )\n\n    },\n}": TEAM_QUERYResult;
+    '\n  *[_type == "banner"]{\n    _type,\n    _key,\n    title,\n    description,\n    link{\n      \n    _key,\n    ...,\n    "href": select(\n      isExternal => href,\n      @.internalLink->slug.current == "index" => "/",\n      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,\n      "/" + @.internalLink->slug.current\n    )\n,\n    }\n  }\n': BANNER_QUERY_RESULT;
+    '*[_type == "contact"][0]{\n  tagline,\n  title,\n  description,\n  contactMethods[]{\n    icon,\n    title,\n    description,\n    link {\n      \n    _key,\n    ...,\n    "href": select(\n      isExternal => href,\n      @.internalLink->slug.current == "index" => "/",\n      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,\n      "/" + @.internalLink->slug.current\n    )\n\n    }\n  },\n  \n  meta{\n    title,\n    description,\n    noindex,\n    image{\n      \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n    }\n  }\n,\n}': CONTACT_QUERY_RESULT;
+    '\n  *[_type == "footer"][0]{\n    _type,\n    links[]{\n      \n    _key,\n    ...,\n    "href": select(\n      isExternal => href,\n      @.internalLink->slug.current == "index" => "/",\n      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,\n      "/" + @.internalLink->slug.current\n    )\n,\n      _type == "link-group" => {\n        links[]{\n          \n    _key,\n    ...,\n    "href": select(\n      isExternal => href,\n      @.internalLink->slug.current == "index" => "/",\n      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,\n      "/" + @.internalLink->slug.current\n    )\n\n        }\n      }\n    },\n    bottomLinks[]{\n      \n    _key,\n    ...,\n    "href": select(\n      isExternal => href,\n      @.internalLink->slug.current == "index" => "/",\n      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,\n      "/" + @.internalLink->slug.current\n    )\n\n    },\n  }\n': FOOTER_QUERY_RESULT;
+    '\n  *[_type == "header"][0]{\n    _type,\n    links[]{\n      \n    _key,\n    ...,\n    "href": select(\n      isExternal => href,\n      @.internalLink->slug.current == "index" => "/",\n      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,\n      "/" + @.internalLink->slug.current\n    )\n,\n      _type == "link-group" => {\n        links[]{\n          \n    _key,\n    ...,\n    "href": select(\n      isExternal => href,\n      @.internalLink->slug.current == "index" => "/",\n      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,\n      "/" + @.internalLink->slug.current\n    )\n\n        }\n      }\n    },\n    ctaLinks[]{\n      \n    _key,\n    ...,\n    "href": select(\n      isExternal => href,\n      @.internalLink->slug.current == "index" => "/",\n      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,\n      "/" + @.internalLink->slug.current\n    )\n\n    },\n  }\n': HEADER_QUERY_RESULT;
+    '\n  *[_type == "page" && slug.current == $slug][0]{\n    \n  blocks[]{\n    \n  _type == "section-header" => {\n    _type,\n    _key,\n    padding,\n    sectionWidth,\n    stackAlign,\n    direction,\n    tag,\n    title,\n    description,\n    links[]{\n      \n    _key,\n    ...,\n    "href": select(\n      isExternal => href,\n      @.internalLink->slug.current == "index" => "/",\n      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,\n      "/" + @.internalLink->slug.current\n    )\n\n    },\n  }\n,\n    \n  _type == "hero-1" => {\n    _type,\n    _key,\n    backgroundImage{\n      \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n    },\n    tagLine,\n    title,\n    body[]{\n      \n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n      \n    _key,\n    ...,\n    "href": select(\n      isExternal => href,\n      @.internalLink->slug.current == "index" => "/",\n      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,\n      "/" + @.internalLink->slug.current\n    )\n\n    }\n  },\n  _type == "image" => {\n    \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n  }\n\n    },\n    image{\n      \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n    },\n    links[]{\n      \n    _key,\n    ...,\n    "href": select(\n      isExternal => href,\n      @.internalLink->slug.current == "index" => "/",\n      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,\n      "/" + @.internalLink->slug.current\n    )\n\n    },\n    techLogos[]{\n      _key,\n      title,\n      link,\n      image{\n        \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n      }\n    }\n  }\n,\n    \n  _type == "faq-1" => {\n    _type,\n    _key,\n    padding,\n    faqs[]->{\n      _id,\n      title,\n      body[]{\n        \n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n      \n    _key,\n    ...,\n    "href": select(\n      isExternal => href,\n      @.internalLink->slug.current == "index" => "/",\n      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,\n      "/" + @.internalLink->slug.current\n    )\n\n    }\n  },\n  _type == "image" => {\n    \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n  }\n\n      },\n    },\n  }\n,\n    \n  _type == "logos-1" => {\n    _type,\n    _key,\n    padding,\n    title,\n    images[]{\n      \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n    },\n  }\n,\n    \n  _type == "feature-1" => {\n    _type,\n    _key,\n    padding,\n    columns[]{\n      \n  _type == "feature-content" => {\n    _type,\n    _key,\n    padding,\n    iconVariant,\n    tag,\n    title,\n    body[]{\n      \n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n      \n    _key,\n    ...,\n    "href": select(\n      isExternal => href,\n      @.internalLink->slug.current == "index" => "/",\n      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,\n      "/" + @.internalLink->slug.current\n    )\n\n    }\n  },\n  _type == "image" => {\n    \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n  }\n\n    },\n    links[]{\n      \n    _key,\n    ...,\n    "href": select(\n      isExternal => href,\n      @.internalLink->slug.current == "index" => "/",\n      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,\n      "/" + @.internalLink->slug.current\n    )\n\n    },\n  }\n,\n      \n  _type == "feature-image" => {\n    _type,\n    _key,\n    image{\n      \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n    },\n  }\n,\n    },\n  }\n,\n    \n  _type == "blog-1" => {\n    _type,\n    _key,\n    padding,\n    gridColumns,\n    posts[]->{\n      _id,\n      _createdAt,\n      title,\n      slug,\n      excerpt,\n      image{\n        \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n      },\n      categories[]->{\n        _id,\n        title,\n      },\n      author->{\n        _id,\n        name,\n        image{\n          \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n        }\n      }\n    },\n  }\n,\n    \n  _type == "pricing-1" => {\n    _type,\n    _key,\n    padding,\n    columns[]{\n      _key,\n      featured,\n      title,\n      description,\n      price{\n        value,\n        note,\n      },\n      link{\n        \n    _key,\n    ...,\n    "href": select(\n      isExternal => href,\n      @.internalLink->slug.current == "index" => "/",\n      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,\n      "/" + @.internalLink->slug.current\n    )\n,\n      },\n      listTitle,\n      list,\n    },\n  }\n,\n    \n  _type == "team-1" => {\n    _type,\n    _key,\n    padding\n  }\n,\n    \n  _type == "compare-1" => {\n    _type,\n    _key,\n    padding,\n    images[]{\n      \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n    },\n    columns[]{\n      _key,\n      label,\n      primary,\n      secondary,\n      hasIcon,\n    },\n  }\n,\n    \n  _type == "gallery-1" => {\n    _type,\n    _key,\n    padding,\n    columns[]{\n      _key,\n      title,\n      image{\n        \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n      },\n      logo{\n        \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n      },\n      link{\n        \n    _key,\n    ...,\n    "href": select(\n      isExternal => href,\n      @.internalLink->slug.current == "index" => "/",\n      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,\n      "/" + @.internalLink->slug.current\n    )\n,\n      },\n      categories[]->{\n        _id,\n        title,\n        color\n      },\n    },\n  }\n,\n    \n  _type == "timeline-1" => {\n    _type,\n    _key,\n    padding,\n    title,\n    description,\n    links[]{\n      \n    _key,\n    ...,\n    "href": select(\n      isExternal => href,\n      @.internalLink->slug.current == "index" => "/",\n      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,\n      "/" + @.internalLink->slug.current\n    )\n,\n    },\n    columns[]{\n      _key,\n      title,\n      description,\n      image{\n        \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n      },\n    },\n  }\n,\n  }\n,\n    \n  meta{\n    title,\n    description,\n    noindex,\n    image{\n      \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n    }\n  }\n,\n  }\n': PAGE_QUERY_RESULT;
+    '*[_type == "page" && defined(slug)]{slug}': PAGES_SLUGS_QUERY_RESULT;
+    '*[_type == "post" && slug.current == $slug][0]{\n    title,\n    slug,\n    image{\n      \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n    },\n    body[]{\n      \n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n      \n    _key,\n    ...,\n    "href": select(\n      isExternal => href,\n      @.internalLink->slug.current == "index" => "/",\n      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,\n      "/" + @.internalLink->slug.current\n    )\n\n    }\n  },\n  _type == "image" => {\n    \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n  }\n\n    },\n    author->{\n      name,\n      image {\n        \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n      }\n    },\n    _createdAt,\n    _updatedAt,\n    \n  meta{\n    title,\n    description,\n    noindex,\n    image{\n      \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n    }\n  }\n,\n    "estimatedReadingTime": round(length(pt::text(body)) / 5 / 180 ),\n}': POST_QUERY_RESULT;
+    '*[_type == "post" && defined(slug)] | order(_createdAt desc)[$offset...$end]{\n    _id,\n    _createdAt,\n    title,\n    slug,\n    excerpt,\n    author->{\n      name,\n      title,\n      image {\n        \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n      }\n    },\n    image{\n      \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n    },\n    categories[]->{\n      _id,\n      title,\n    },\n}': POSTS_QUERY_RESULT;
+    '*[_type == "post" && defined(slug)]{slug}': POSTS_SLUGS_QUERY_RESULT;
+    'count(*[_type == "post"])': POSTS_COUNT_QUERY_RESULT;
+    '*[_type == "post-index"][0]{\n  title,\n  sectionHeader{\n    \n  _type == "section-header" => {\n    _type,\n    _key,\n    padding,\n    sectionWidth,\n    stackAlign,\n    direction,\n    tag,\n    title,\n    description,\n    links[]{\n      \n    _key,\n    ...,\n    "href": select(\n      isExternal => href,\n      @.internalLink->slug.current == "index" => "/",\n      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,\n      "/" + @.internalLink->slug.current\n    )\n\n    },\n  }\n\n  },\n  layoutVariant,\n  \n  meta{\n    title,\n    description,\n    noindex,\n    image{\n      \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n    }\n  }\n,\n}': POST_INDEX_QUERY_RESULT;
+    '*[_type == "settings"][0]{\n  _type,\n  siteName,\n  logo{\n    \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n  },\n  description,\n  copyright\n}': SETTINGS_QUERY_RESULT;
+    '*[_type == "team" && defined(slug)] | order(orderRank) {\n    _id,\n    name,\n    title,\n    description,\n    slug,\n    image{\n      \n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata {\n      lqip,\n      dimensions {\n        width,\n        height\n      }\n    }\n  }\n\n    },\n    links[]{\n      \n    _key,\n    ...,\n    "href": select(\n      isExternal => href,\n      @.internalLink->slug.current == "index" => "/",\n      @.internalLink->_type == "post" => "/blog/" + @.internalLink->slug.current,\n      "/" + @.internalLink->slug.current\n    )\n\n    },\n}': TEAM_QUERY_RESULT;
   }
 }

@@ -27,6 +27,19 @@ const componentMap: {
 };
 ```
 
+## Workflow for Adding New Blocks
+
+To add a new block, you have to do the following:
+
+- `frontend/components/blocks/**`: Added custom/variants component
+- `studio/schemas/blocks/**`: Added the custom blocks/variants schema
+- `frontend/sanity/queries/**`: Added the custom blocks/variants query
+- `frontend/components/blocks/index.tsx`: Added custom block imports
+- `studio/schemas/blocks/shared/page-document.ts`: Added custom types for new blocks
+- `studio/schema.ts`: Added custom schemas
+- `frontend/sanity/queries/shared/blocks.ts`: Added the new query to the list of queries
+- `studio/static/images/preview/**`: Added preview images blocks
+
 ## Sanity Studio Schema Types
 ### Content modelling
 

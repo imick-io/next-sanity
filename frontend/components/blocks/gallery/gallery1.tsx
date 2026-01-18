@@ -10,12 +10,12 @@ import { Badge } from "@/components/ui/badge";
 import SectionContainer from "@/components/ui/section-container";
 import { PAGE_QUERYResult } from "@/sanity.types";
 
-type Gallery1Props = Extract<
+type Props = Extract<
   NonNullable<NonNullable<PAGE_QUERYResult>["blocks"]>[number],
   { _type: "gallery-1" }
 >;
 
-export default function Gallery1({ padding, columns }: Gallery1Props) {
+export default function Gallery1({ padding, columns }: Props) {
   const [selection, setSelection] = useState(columns?.[0]._key);
   return (
     <SectionContainer padding={padding}>

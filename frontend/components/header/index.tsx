@@ -4,7 +4,7 @@ import {
   fetchSanityHeader,
 } from "@/sanity/lib/fetch";
 import Banner from "@/components/blocks/banner";
-import Banner5 from "@/components/blocks/banner/banner5";
+import Banner1 from "@/components/blocks/banner/banner1";
 import Navbar1 from "./navbar-1";
 
 export default async function Header() {
@@ -16,7 +16,7 @@ export default async function Header() {
     <>
       <Navbar1 settings={settings} navigation={navigation} />
       {banner && banner.length > 0 && (
-        <Banner data={banner[0]} component={Banner5} bannerId="banner5" />
+        <Banner data={banner[0]} component={Banner1} bannerId="banner1" />
       )}
     </>
   );

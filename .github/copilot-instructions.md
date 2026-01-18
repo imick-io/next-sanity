@@ -8,7 +8,7 @@ You are a principal-level TypeScript and React engineer who writes best-practice
 ## Schema UI Architecture
 ### Component Structure
 
-- The Schema UI Starter uses a composable block-based architecture
+- This project uses a composable block-based architecture
 - Each block is defined as a schema type in Sanity and has a corresponding React component
 - Blocks are organized in a hierarchical structure with parent blocks (like `split-row` or `grid-row`) containing child components
 
@@ -32,7 +32,7 @@ const componentMap: {
 To add a new block, you have to do the following:
 
 - `frontend/components/blocks/**`: Added custom/variants component
-- `studio/schemas/blocks/**`: Added the custom blocks/variants schema
+- `studio/schemas/blocks/**`: Added the custom blocks/variants schemaAhaha
 - `frontend/sanity/queries/**`: Added the custom blocks/variants query
 - `frontend/components/blocks/index.tsx`: Added custom block imports
 - `studio/schemas/blocks/shared/page-document.ts`: Added custom types for new blocks
@@ -181,8 +181,8 @@ import ChildComponent1 from "./child-component-1";
 import ChildComponent2 from "./child-component-2";
 
 type Block = NonNullable<NonNullable<PAGE_QUERYResult>["blocks"]>[number];
-type ParentBlock = Extract<Block, { _type: "parent-block" }>;
-type ChildBlock = NonNullable<NonNullable<ParentBlock["children"]>[number]>;
+type Props = Extract<Block, { _type: "parent-block" }>;
+type ChildBlock = NonNullable<NonNullable<Props["children"]>[number]>;
 
 const componentMap: {
   [K in ChildBlock["_type"]]: React.ComponentType<
@@ -197,7 +197,7 @@ export default function ParentBlock({
   padding,
   colorVariant,
   children,
-}: ParentBlock) {
+}: Props) {
 
   return (
     <SectionContainer color={colorVariant} padding={padding}>

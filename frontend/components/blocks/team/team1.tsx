@@ -3,12 +3,12 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { PAGE_QUERYResult } from "@/sanity.types";
 import { fetchSanityTeam } from "@/sanity/lib/fetch";
 
-type Team1Props = Extract<
+type Props = Extract<
   NonNullable<NonNullable<PAGE_QUERYResult>["blocks"]>[number],
   { _type: "team-1" }
 >;
 
-export default async function Team1({ padding }: Team1Props) {
+export default async function Team1({ padding }: Props) {
   const team = await fetchSanityTeam();
 
   return (

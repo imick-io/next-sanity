@@ -8,12 +8,12 @@ import {
 import PortableTextRenderer from "@/components/portable-text-renderer";
 import { PAGE_QUERYResult } from "@/sanity.types";
 
-type FAQProps = Extract<
+type Props = Extract<
   NonNullable<NonNullable<PAGE_QUERYResult>["blocks"]>[number],
   { _type: "faq-1" }
 >;
 
-export default function FAQ1({ padding, faqs }: FAQProps) {
+export default function FAQ1({ padding, faqs }: Props) {
   return (
     <SectionContainer padding={padding}>
       {faqs && faqs?.length > 0 && (

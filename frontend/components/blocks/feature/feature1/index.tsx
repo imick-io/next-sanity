@@ -4,8 +4,8 @@ import FeatureContent from "./feature-content";
 import FeatureImage from "./feature-image";
 
 type Block = NonNullable<NonNullable<PAGE_QUERYResult>["blocks"]>[number];
-type Feature1 = Extract<Block, { _type: "feature-1" }>;
-type FeatureColumn = NonNullable<NonNullable<Feature1["columns"]>[number]>;
+type Props = Extract<Block, { _type: "feature-1" }>;
+type FeatureColumn = NonNullable<NonNullable<Props["columns"]>[number]>;
 
 const componentMap: {
   [K in FeatureColumn["_type"]]: React.ComponentType<
@@ -16,7 +16,7 @@ const componentMap: {
   "feature-image": FeatureImage,
 };
 
-export default function Feature1({ padding, columns }: Feature1) {
+export default function Feature1({ padding, columns }: Props) {
   return (
     <SectionContainer padding={padding}>
       {columns && columns?.length > 0 && (

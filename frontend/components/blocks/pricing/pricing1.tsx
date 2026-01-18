@@ -5,12 +5,12 @@ import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { Check } from "lucide-react";
 
-type Pricing1Props = Extract<
+type Props = Extract<
   NonNullable<NonNullable<PAGE_QUERYResult>["blocks"]>[number],
   { _type: "pricing-1" }
 >;
 
-export default function Pricing1({ padding, columns }: Pricing1Props) {
+export default function Pricing1({ padding, columns }: Props) {
   return (
     <SectionContainer padding={padding}>
       {columns && columns?.length > 0 && (

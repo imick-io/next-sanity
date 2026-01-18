@@ -6,12 +6,12 @@ import { PAGE_QUERYResult } from "@/sanity.types";
 import { urlFor } from "@/sanity/lib/image";
 import { CheckCircle2, OctagonX } from "lucide-react";
 
-type Compare1Props = Extract<
+type Props = Extract<
   NonNullable<NonNullable<PAGE_QUERYResult>["blocks"]>[number],
   { _type: "compare-1" }
 >;
 
-export default function Compare1({ padding, images, columns }: Compare1Props) {
+export default function Compare1({ padding, images, columns }: Props) {
   return (
     <SectionContainer padding={padding}>
       {columns && columns?.length > 0 && (

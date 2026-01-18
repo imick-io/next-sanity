@@ -3,12 +3,12 @@ import Image from "next/image";
 import { urlFor } from "@/sanity/lib/image";
 import { PAGE_QUERYResult } from "@/sanity.types";
 
-type Logos1Props = Extract<
+type Props = Extract<
   NonNullable<NonNullable<PAGE_QUERYResult>["blocks"]>[number],
   { _type: "logos-1" }
 >;
 
-const Logos1 = ({ padding, title, images }: Logos1Props) => {
+const Logos1 = ({ padding, title, images }: Props) => {
   return (
     <SectionContainer padding={padding}>
       <div className="flex flex-wrap items-center justify-between gap-12">
@@ -25,7 +25,7 @@ const Logos1 = ({ padding, title, images }: Logos1Props) => {
               alt={image.alt || ""}
               placeholder={
                 image?.asset?.metadata?.lqip &&
-                image?.asset?.mimeType !== "image/svg+xml"
+                  image?.asset?.mimeType !== "image/svg+xml"
                   ? "blur"
                   : undefined
               }

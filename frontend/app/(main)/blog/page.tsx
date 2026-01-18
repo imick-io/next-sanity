@@ -3,12 +3,8 @@ import { generatePageMetadata } from "@/sanity/lib/metadata";
 import { notFound } from "next/navigation";
 import { fetchSanityPosts, fetchSanityPostsCount } from "@/sanity/lib/fetch";
 import SectionHeader from "@/components/blocks/section-header";
-import AllPosts4 from "@/components/blocks/blog/blog4/all-posts";
-import AllPosts7 from "@/components/blocks/blog/blog7/all-posts";
-import AllPosts13 from "@/components/blocks/blog/blog13/all-posts";
-import AllPosts14 from "@/components/blocks/blog/blog14/all-posts";
-import AllPosts16 from "@/components/blocks/blog/blog16/all-posts";
 import Pagination from "@/components/pagination";
+import AllPosts1 from "@/components/blocks/blog/blog1/all-posts";
 
 export async function generateMetadata() {
   const page = await fetchSanityPostIndex();
@@ -53,11 +49,7 @@ export default async function PostIndexPage(props: {
       {page?.sectionHeader && (
         <SectionHeader {...page?.sectionHeader} _key="section-header" />
       )}
-      {page?.layoutVariant === "blog-4" && <AllPosts4 posts={posts} />}
-      {page?.layoutVariant === "blog-7" && <AllPosts7 posts={posts} />}
-      {page?.layoutVariant === "blog-13" && <AllPosts13 posts={posts} />}
-      {page?.layoutVariant === "blog-14" && <AllPosts14 posts={posts} />}
-      {page?.layoutVariant === "blog-16" && <AllPosts16 posts={posts} />}
+      {page?.layoutVariant === "blog-1" && <AllPosts1 posts={posts} />}
       <Pagination
         currentPage={currentPage}
         totalPages={totalPages}

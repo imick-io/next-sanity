@@ -14,7 +14,7 @@ import Timeline1 from "@/components/blocks/timelines/timeline1";
 type Block = NonNullable<NonNullable<PAGE_QUERYResult>["blocks"]>[number];
 
 const componentMap: {
-  [K in Block[["_type"]]]: React.ComponentType<Extract<Block, { _type: K }>>;
+  [K in Block["_type"]]: React.ComponentType<Extract<Block, { _type: K }>>;
 } = {
   "section-header": SectionHeader,
   "hero-1": Hero1,

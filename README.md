@@ -1,39 +1,33 @@
-# Sanityblocks
+# Next.js + Sanity CMS Starter
 
-Introducing Sanityblocks - A Sanity CMS Boilerplate with a dynamic page builder.
+A modern full-stack boilerplate combining Next.js and Sanity CMS with a dynamic page builder architecture.
 
-Includes:
+## Features
 
-- Page Builder;
-- 70+ blocks;
-- Contact Form;
-- Dynamic Navigation;
-- Site Settings;
-- Og Image Generator;
-- Fully Integrated Sanity Typegen;
-- Cursor Rules to generate GROQ queries, schemas, types and components.
+- Dynamic page builder with modular block system
+- 70+ pre-built component blocks
+- Contact form with Resend integration
+- Dynamic navigation system
+- Site-wide settings management
+- OG image generator
+- Fully integrated Sanity TypeGen for type safety
+- Automated development workflow for GROQ queries, schemas, types and components
 
 ![Screenshot of Sanity Studio using Presentation Tool to do Visual Editing](https://cdn.sanity.io/images/a03xrv11/sanityblocks/a9bf6332120dbf94711d59f0379fb211ea124acb-1174x759.webp)
 
 [![Next.js][next-js]][next-js-url] [![Sanity][sanity]][sanity-url] [![React][react]][react-url] [![Typescript][typescript]][typescript-url] [![Tailwind][tailwind]][tailwind-url] [![Shadcn][shadcn]][shadcn-url]
 
-[Docs](https://docs.shadcnblocks.com) | [Components](https://schemaui.com/docs/components) | [Demo](https://sanityblocks.schemaui.com/)
-
 ## Getting Started
 
-### Installing the template
+### Prerequisites
 
-This project uses pnpm as package manager. To install pnpm globally, run the following command:
+This project uses pnpm as package manager. Install pnpm globally:
 
 ```bash
 npm install -g pnpm
 ```
 
-Login to Sanity CLI:
-
-```bash
-sanity login
-```
+### Installation
 
 #### 1. Install Sanity CLI globally
 
@@ -43,168 +37,186 @@ pnpm install --global sanity@latest
 
 #### 2. Clone the repository
 
-Run the command in your Terminal to clone the repository:
-
 ```bash
-git clone https://github.com/serge-0v/sanityblocks.git
+git clone <your-repository-url>
+cd <your-project-folder>
 ```
 
-#### 2. Install dependencies
+#### 3. Install dependencies
 
 ```bash
-cd sanityblocks
 pnpm install
 ```
 
-This will install the dependencies for both `/frontend` and `/studio` folders.
+This will install dependencies for both `/frontend` and `/studio` workspaces.
 
-#### 3. Create a new Sanity project
+#### 4. Set up Sanity project
 
-- Navigate to [Sanity](https://www.sanity.io/manage) and create a new project.
-- Navigate to API and add CORS origins `http://localhost:3000`
-- Copy `.env.example` to `.env.local` for both `/frontend` and `/studio` folders
-- Add a new API token with read access (Viewer) and copy the token to `.env.local` as `SANITY_API_READ_TOKEN` for `/frontend`
-- Copy the project ID and paste it to `.env.local` as `NEXT_PUBLIC_SANITY_PROJECT_ID` for `/frontend` and `SANITY_STUDIO_PROJECT_ID` for `/studio`
+1. Login to Sanity CLI:
+   ```bash
+   sanity login
+   ```
 
-#### 4. Configuring Resend
+2. Navigate to [Sanity](https://www.sanity.io/manage) and create a new project
 
-To use the contact form, you need to configure Resend.
+3. Configure API settings:
+   - Add CORS origin `http://localhost:3000`
+   - Create an API token with read access (Viewer)
 
-1. Create a new [Resend account](https://resend.com/signup)
-2. Create a new [API key](https://resend.com/api-keys)
-3. Add new domain to the [domains](https://resend.com/domains)
-4. Set the API key and email address to send andreceive form submissions in the `.env.local` file for `/frontend`
+4. Environment setup:
+   - Copy `.env.example` to `.env.local` in both `/frontend` and `/studio` folders
+   - Add your Sanity project ID as `NEXT_PUBLIC_SANITY_PROJECT_ID` (frontend) and `SANITY_STUDIO_PROJECT_ID` (studio)
+   - Add your API token as `SANITY_API_READ_TOKEN` (frontend)
 
-#### 5. Run the template locally
+#### 5. Configure Resend (Optional)
 
-Start the development servers:
+To enable the contact form:
+
+1. Create a [Resend account](https://resend.com/signup)
+2. Generate an [API key](https://resend.com/api-keys)
+3. Add your domain to [domains](https://resend.com/domains)
+4. Set the following in `/frontend/.env.local`:
+   - `RESEND_API_KEY`
+   - `RESEND_TO_EMAIL`
+   - `RESEND_FROM_EMAIL`
+
+#### 6. Start development servers
 
 ```bash
 pnpm dev
 ```
 
-This will start the development servers for both `/frontend` and `/studio` folders.
+- Next.js app: [http://localhost:3000](http://localhost:3000)
+- Sanity Studio: [http://localhost:3333](http://localhost:3333)
 
-#### 6. Open the app and sign in to the Studio
+## Content Management
 
-- Open the Next.js app at [http://localhost:3000](http://localhost:3000)
-- Open the Studio running locally in your browser on [http://localhost:3333](http://localhost:3333). You should now see a screen prompting you to log in to the Studio. Use the same service (Google, GitHub, or email) that you used when you logged in to the CLI.
+### Import Sample Data (Optional)
 
-### Adding content with Sanity
-
-#### 1. Import Sample Data (Optional)
-
-Import the demo dataset to get started with sample content. Be careful with the `--replace` flag, it will replace all the existing data in the dataset. This is a good way to get started with the template. You can always delete the dataset and start over. This will make your site look like the demo site: [Demo](https://sanityblocks.schemaui.com/).
+To populate your studio with sample content:
 
 ```bash
 cd studio
 sanity dataset import sample-data.tar.gz production --replace
 ```
 
-#### 2. Publish your first document
+⚠️ **Warning**: The `--replace` flag will replace all existing data in the dataset.
 
-The template comes pre-defined with a schema containing `Author`, `Category`, `FAQ`, `Page`, `Post`, `Testimonial`, `Contact` and `Settings` document types.
+### Creating Content
 
-From the Studio, click "+ Create" and select the `Page` document type. Go ahead and create and publish the document.
+The schema includes the following document types:
+- Author
+- Category
+- FAQ
+- Page
+- Post
+- Testimonial
+- Contact
+- Settings
 
-Your content should now appear in your Next.js app ([http://localhost:3000](http://localhost:3000))
+1. Open the Studio at [http://localhost:3333](http://localhost:3333)
+2. Click "+ Create" and select a document type
+3. Create and publish your content
+4. View your content at [http://localhost:3000](http://localhost:3000)
 
-#### 3. Extending the Sanity schema
+### Extending the Schema
 
-The schema for the `Page` document type is defined in the `sanity/schemas/document/page.ts` file. You can [add more document types](https://www.sanity.io/docs/schema-types) to the schema to suit your needs.
+Schema files are located in `studio/schemas/`. You can [add more document types](https://www.sanity.io/docs/schema-types) by creating new schema files following the existing patterns.
 
-### Deploying your application
+## Type Generation
 
-#### 1. Deploy to Vercel
-
-Deploy your website to Vercel:
-
-1. Create a new repository on [GitHub](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github).
-2. Push your code to GitHub
-3. Create a [new Vercel project](https://vercel.com/new)
-4. Connect your GitHub repository and import the project. Make sure to set the root directory to `/frontend`.
-5. Copy the environment variables from the `.env.local` file and paste them to your Vercel project settings. Vercel supports pasting all variables at once.
-6. Deploy
-
-Deploy the Sanity Studio to Vercel:
-
-1. Create a [new Vercel project](https://vercel.com/new)
-2. Connect your GitHub repository and import the project. Make sure to set the root directory to `/studio`.
-3. Copy the environment variables from the `.env.local` file and paste them to your Vercel project settings. Vercel supports pasting all variables at once.
-4. Deploy
-
-#### 2. Configure CORS settings
-
-Add your domain name for both the Next.js app (for example, `https://yourwebsite.com`) and the Sanity Studio (for example, `https://sanity.yourwebsite.com/`) to the CORS Origins in your Sanity project settings to allow your deployed site to communicate with Sanity.
-
-### Inviting collaborators
-
-Now that you've deployed your Next.js application and Sanity Studio, you can optionally invite a collaborator to your Studio. Open up [Manage](https://www.sanity.io/manage), select your project and click "Invite project members"
-
-They will be able to access the deployed Studio, where you can collaborate together on creating content.
-
-## Sanity TypeGen
-
-To generate the types, run the following command:
+Generate TypeScript types from your Sanity schema:
 
 ```bash
 pnpm typegen
 ```
 
-This will generate `schema.json` file in the `/studio` folder and `sanity.types.ts` file in the `/frontend` folder.
-You need to run this command every time you make changes to the schema and queries. Or when you create a new document type. Otherwise, you will get type errors for frontend.
+This creates:
+- `studio/schema.json` - Schema definition
+- `frontend/sanity.types.ts` - TypeScript types
+
+Run this command after making schema changes or creating new document types.
+
+## Deployment
+
+### Deploy Next.js Frontend
+
+1. Create a GitHub repository and push your code
+2. Create a [new Vercel project](https://vercel.com/new)
+3. Import your repository (set root directory to `/frontend`)
+4. Add environment variables from `.env.local`
+5. Deploy
+
+### Deploy Sanity Studio
+
+1. Create another [Vercel project](https://vercel.com/new)
+2. Import the same repository (set root directory to `/studio`)
+3. Add environment variables from `.env.local`
+4. Deploy
+
+### Configure CORS
+
+Add your deployed domains to CORS Origins in your Sanity project settings:
+- Frontend: `https://yourwebsite.com`
+- Studio: `https://studio.yourwebsite.com`
+
+### Invite Collaborators
+
+Invite team members via [Sanity Manage](https://www.sanity.io/manage) → Select Project → "Invite project members"
 
 ## Workspace Commands
 
 ### Installing Packages
 
 **Frontend:**
-
 ```bash
 pnpm i -w <package-name> --filter frontend
 ```
 
 **Studio:**
-
 ```bash
 pnpm i -w <package-name> --filter studio
 ```
 
 **Root:**
-
 ```bash
 pnpm i -w <package-name>
 ```
 
 ### Updating Dependencies
 
-**Update all packages in all workspaces:**
-
+**All workspaces:**
 ```bash
 pnpm up --latest --recursive
 ```
 
-**Update specific workspace:**
-
+**Specific workspace:**
 ```bash
 pnpm up --latest --filter frontend
 pnpm up --latest --filter studio
 ```
 
-## Environment variables
+## Environment Variables
 
-All environment variables and their descriptions:
+### Frontend (`/frontend/.env.local`)
 
-- `NEXT_PUBLIC_SITE_URL` - your website url. For example, `https://yourwebsite.com` without trailing slash. Used for sitemap.ts , robots.ts , and for client.ts
-- `NEXT_PUBLIC_SITE_ENV` - specifies the environment type (development/production) and affects metadata configuration. Setting this to "development" prevents search engine indexing, which is useful for staging environments (e.g., `staging.yourwebsite.com`).
-- `NEXT_PUBLIC_STUDIO_URL` - your Sanity Studio url. For example, `https://sanity.yourwebsite.com` without trailing slash. Used for Draft Mode (Open in Studio Url).
-- `NEXT_PUBLIC_SANITY_API_VERSION` - your Sanity API version. You don't have to use specific dates, any past or present date is valid, and today's date will always give you the latest version - no need to check release history. For example: YYYY-MM-DD.
-- `NEXT_PUBLIC_SANITY_PROJECT_ID` - your Sanity project ID. For example, abc12345.
-- `NEXT_PUBLIC_SANITY_DATASET` - your Sanity dataset name. For example, production.
-- `SANITY_API_READ_TOKEN` - your Sanity read token for Next.js to fetch data.
-- `RESEND_API_KEY` - your RESEND api key for the contact form.
-- `RESEND_TO_EMAIL` - your email address to receive contact form submissions.
-- `RESEND_FROM_EMAIL` - your email address to send contact form submissions from.
+- `NEXT_PUBLIC_SITE_URL` - Your website URL (e.g., `https://yourwebsite.com`) without trailing slash
+- `NEXT_PUBLIC_SITE_ENV` - Environment type (`development`/`production`). Set to `development` for staging to prevent search engine indexing
+- `NEXT_PUBLIC_STUDIO_URL` - Your Sanity Studio URL (e.g., `https://studio.yourwebsite.com`) without trailing slash
+- `NEXT_PUBLIC_SANITY_API_VERSION` - Sanity API version in YYYY-MM-DD format
+- `NEXT_PUBLIC_SANITY_PROJECT_ID` - Your Sanity project ID
+- `NEXT_PUBLIC_SANITY_DATASET` - Your Sanity dataset name (e.g., `production`)
+- `SANITY_API_READ_TOKEN` - Sanity read token for data fetching
+- `RESEND_API_KEY` - Resend API key for contact form
+- `RESEND_TO_EMAIL` - Email address to receive form submissions
+- `RESEND_FROM_EMAIL` - Email address to send form submissions from
+
+### Studio (`/studio/.env.local`)
+
+- `SANITY_STUDIO_PROJECT_ID` - Your Sanity project ID
+- `SANITY_STUDIO_DATASET` - Your Sanity dataset name
+
+## Tech Stack
 
 [react-url]: https://reactjs.org/
 [next-js-url]: https://nextjs.org/

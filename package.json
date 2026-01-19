@@ -1,16 +1,24 @@
 {
   "name": "sanityblocks",
-  "version": "1.4.0",
+  "version": "1.0.0",
   "description": "SanityBlocks: Next.js + Sanity + shadcnblocks.com",
   "private": true,
   "packageManager": "pnpm@10.19.0",
+  "config": {
+    "sampleData": "sample-data.tar.gz"
+  },
   "scripts": {
+    "clean": "git clean -xdf node_modules",
     "dev": "pnpm --parallel -r run dev",
     "dev:next": "pnpm run dev --workspace=frontend",
+    "build:next": "pnpm run build --workspace=frontend",
     "dev:studio": "pnpm run dev --workspace=studio",
     "typegen": "cd studio && pnpm typegen",
     "typecheck": "cd frontend && pnpm typecheck",
-    "export": "cd studio && sanity dataset export production sample-data.tar.gz",
+    "dataset:export:prod": "cd studio && sanity dataset export production $npm_package_config_sampleData",
+    "dataset:clear:dev": "cd studio && sanity dataset delete dev --force && sanity dataset create dev",
+    "dataset:import:dev": "cd studio && sanity dataset import $npm_package_config_sampleData dev --replace",
+    "dataset:sync:dev": "pnpm run dataset:export:prod && pnpm run dataset:clear:dev && pnpm run dataset:import:dev",
     "lint": "biome lint .",
     "format": "biome format --write .",
     "check": "biome check --write ."

@@ -1,14 +1,13 @@
+import { codeInput } from "@sanity/code-input";
 import { visionTool } from "@sanity/vision";
 import { defineConfig } from "sanity";
-import { structureTool } from "sanity/structure";
 import { presentationTool } from "sanity/presentation";
+import { structureTool } from "sanity/structure";
 import { media } from "sanity-plugin-media";
-
-import { schema } from "./schema";
-import { resolve } from "./presentation/resolve";
-import { structure } from "./structure";
 import { defaultDocumentNode } from "./defaultDocumentNode";
-import { codeInput } from "@sanity/code-input";
+import { resolve } from "./presentation/resolve";
+import { schema } from "./schema";
+import { structure } from "./structure";
 
 // Define the actions that should be available for singleton documents
 const singletonActions = new Set([

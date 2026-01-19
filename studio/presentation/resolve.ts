@@ -1,7 +1,7 @@
 import {
-  defineLocations,
   defineDocuments,
-  PresentationPluginOptions,
+  defineLocations,
+  type PresentationPluginOptions,
 } from "sanity/presentation";
 
 export const resolve: PresentationPluginOptions["resolve"] = {
@@ -18,7 +18,7 @@ export const resolve: PresentationPluginOptions["resolve"] = {
             title: doc?.title || "Untitled",
             href: `/blog/${doc?.slug}`,
           },
-          { title: "Blog", href: `/blog` },
+          { title: "Blog", href: "/blog" },
         ],
       }),
     }),

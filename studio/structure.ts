@@ -1,18 +1,25 @@
 import { orderableDocumentListDeskItem } from "@sanity/orderable-document-list";
 import {
   Files,
-  User,
-  ListCollapse,
-  Quote,
-  Menu,
-  Settings,
-  PhoneCall,
-  Users,
   Info,
+  ListCollapse,
+  Menu,
+  PhoneCall,
+  Quote,
+  Settings,
+  User,
+  Users,
 } from "lucide-react";
+import type {
+  StructureBuilder,
+  StructureResolverContext,
+} from "sanity/structure";
 import { defaultDocumentNode } from "./defaultDocumentNode";
 
-export const structure = (S: any, context: any) =>
+export const structure = (
+  S: StructureBuilder,
+  context: StructureResolverContext
+) =>
   S.list()
     .title("Content")
     .items([
@@ -69,7 +76,7 @@ export const structure = (S: any, context: any) =>
                 ),
             ])
         ),
-      S.divider({ title: "References" }),
+      S.divider({ id: "references", title: "References", type: "divider" }),
       S.listItem()
         .title("Categories")
         .schemaType("category")
@@ -106,7 +113,7 @@ export const structure = (S: any, context: any) =>
         S,
         context,
       }),
-      S.divider({ title: "Global" }),
+      S.divider({ id: "global", title: "Global", type: "divider" }),
       S.listItem()
         .title("Banner")
         .icon(Info)

@@ -6,7 +6,6 @@
   "editor.detectIndentation": false,
   "editor.linkedEditing": true,
   "editor.bracketPairColorization.enabled": true,
-  "editor.guides.bracketPairs": true,
   "editor.quickSuggestions": {
     "strings": true
   },

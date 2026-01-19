@@ -1,0 +1,11 @@
+{
+  "recommendations": [
+    "biomejs.biome",
+    "bradlc.vscode-tailwindcss",
+    "storybookjs.storybook",
+    "ms-playwright.playwright",
+    "dbaeumer.vscode-eslint",
+    "github.copilot",
+    "github.copilot-chat"
+  ]
+}

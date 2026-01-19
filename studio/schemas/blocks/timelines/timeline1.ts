@@ -1,5 +1,5 @@
-import { defineType, defineField } from "sanity";
 import { Images } from "lucide-react";
+import { defineField, defineType } from "sanity";
 import image from "../shared/image";
 
 export default defineType({

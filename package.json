@@ -10,7 +10,14 @@
     "dev:studio": "pnpm run dev --workspace=studio",
     "typegen": "cd studio && pnpm typegen",
     "typecheck": "cd frontend && pnpm typecheck",
-    "export": "cd studio && sanity dataset export production sample-data.tar.gz"
+    "export": "cd studio && sanity dataset export production sample-data.tar.gz",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "check": "biome check --write ."
   },
-  "homepage": "https://www.shadcnblocks.com/"
+  "homepage": "https://www.shadcnblocks.com/",
+  "devDependencies": {
+    "@biomejs/biome": "^2.3.11",
+    "ultracite": "^7.0.11"
+  }
 }

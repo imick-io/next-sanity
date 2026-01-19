@@ -1,10 +1,13 @@
-import { fetchSanityPostIndex } from "@/sanity/lib/fetch";
-import { generatePageMetadata } from "@/sanity/lib/metadata";
 import { notFound } from "next/navigation";
-import { fetchSanityPosts, fetchSanityPostsCount } from "@/sanity/lib/fetch";
+import AllPosts1 from "@/components/blocks/blog/blog1/all-posts";
 import SectionHeader from "@/components/blocks/section-header";
 import Pagination from "@/components/pagination";
-import AllPosts1 from "@/components/blocks/blog/blog1/all-posts";
+import {
+  fetchSanityPostIndex,
+  fetchSanityPosts,
+  fetchSanityPostsCount,
+} from "@/sanity/lib/fetch";
+import { generatePageMetadata } from "@/sanity/lib/metadata";
 
 export async function generateMetadata() {
   const page = await fetchSanityPostIndex();
@@ -26,7 +29,9 @@ export default async function PostIndexPage(props: {
 
   const POSTS_PER_PAGE = 6;
 
-  const currentPage = pageParams ? parseInt((await pageParams).page || "1") : 1;
+  const currentPage = pageParams
+    ? Number.parseInt((await pageParams).page || "1", 10)
+    : 1;
 
   const [posts, totalPosts] = await Promise.all([
     fetchSanityPosts({
@@ -40,7 +45,9 @@ export default async function PostIndexPage(props: {
 
   const createPageUrl = (pageNum: number) => {
     const params = new URLSearchParams();
-    if (pageNum > 1) params.set("page", pageNum.toString());
+    if (pageNum > 1) {
+      params.set("page", pageNum.toString());
+    }
     return `/blog${params.toString() ? `?${params.toString()}` : ""}`;
   };
 
@@ -51,9 +58,9 @@ export default async function PostIndexPage(props: {
       )}
       <AllPosts1 posts={posts} />
       <Pagination
+        createPageUrl={createPageUrl}
         currentPage={currentPage}
         totalPages={totalPages}
-        createPageUrl={createPageUrl}
       />
     </>
   );

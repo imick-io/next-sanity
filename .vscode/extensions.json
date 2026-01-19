@@ -2,10 +2,13 @@
   "recommendations": [
     "biomejs.biome",
     "bradlc.vscode-tailwindcss",
-    "storybookjs.storybook",
-    "ms-playwright.playwright",
-    "dbaeumer.vscode-eslint",
+    "sanity-io.vscode-sanity",
     "github.copilot",
-    "github.copilot-chat"
+    "github.copilot-chat",
+    "christian-kohler.path-intellisense"
+  ],
+  "unwantedRecommendations": [
+    "esbenp.prettier-vscode",
+    "dbaeumer.vscode-eslint"
   ]
 }

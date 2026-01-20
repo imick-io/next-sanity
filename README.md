@@ -13,7 +13,6 @@ A modern full-stack boilerplate combining Next.js and Sanity CMS with a dynamic 
 - Fully integrated Sanity TypeGen for type safety
 - Automated development workflow for GROQ queries, schemas, types and components
 
-![Screenshot of Sanity Studio using Presentation Tool to do Visual Editing](https://cdn.sanity.io/images/a03xrv11/sanityblocks/a9bf6332120dbf94711d59f0379fb211ea124acb-1174x759.webp)
 
 [![Next.js][next-js]][next-js-url] [![Sanity][sanity]][sanity-url] [![React][react]][react-url] [![Typescript][typescript]][typescript-url] [![Tailwind][tailwind]][tailwind-url] [![Shadcn][shadcn]][shadcn-url]
 
